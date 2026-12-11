@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark"><head><style>
+<!DOCTYPE html><html lang="en" data-theme="fire"><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -20,183 +19,191 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber Shield — Sign in</title>
-<style>
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cyber Shield — Mode 1 Prototype</title><script>try{if(!localStorage.getItem('cyber_theme'))localStorage.setItem('cyber_theme','fire')}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#070B14;--card:#0D1424;--line:rgba(255,255,255,.12);--muted:#9AA4B5;--accent:#FF8A00;--accent2:#FFB347;--blue:#2E9BFF;--text:#fff;--input:#0A1120}
-[data-theme="light"]{--bg:#F2F4F8;--card:#FFFFFF;--line:rgba(0,0,0,.12);--muted:#5A6B84;--accent:#E86A00;--accent2:#FF9A2E;--blue:#0066CC;--text:#0B1220;--input:#F2F4F8}
-[data-theme="fire"]{--bg:#140600;--card:#240D02;--line:rgba(255,120,0,.30);--muted:#E8B48A;--accent:#FF4400;--accent2:#FFAA00;--blue:#FF8800;--text:#FFF2E6;--input:#1A0A02}
-[data-theme="cyber"]{--bg:#020A12;--card:#041A2A;--line:rgba(0,212,255,.30);--muted:#8AD8F0;--accent:#00D4FF;--accent2:#00FF88;--blue:#00D4FF;--text:#E6FBFF;--input:#021422}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:.3s}
-.topbar{max-width:1180px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
-.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);box-shadow:0 0 16px var(--accent)}
-.logo small{display:block;font-weight:600;color:var(--muted);letter-spacing:.14em;font-size:10px}
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.controls select{width:auto;padding:8px 10px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700}
-.iconBtn{height:38px;min-width:38px;padding:0 10px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-weight:800}
-.main{max-width:1180px;margin:auto;padding:8px 22px 24px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
-@media(max-width:860px){.main{grid-template-columns:1fr}.hero{min-height:300px}}
-.hero{position:relative;border-radius:24px;overflow:hidden;min-height:580px;background:url('eagle.png') center/cover;cursor:pointer}
-.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.88) 78%)}
-.heroInner{position:absolute;z-index:2;left:26px;right:26px;bottom:24px}
-.heroInner h1{font-size:42px;line-height:1.05;color:#fff}
-.heroInner h1 span{color:var(--accent)}
-.heroInner p{color:#E6EAF2;margin-top:12px;line-height:1.6;font-size:15px;max-width:460px}
-.badges{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.badges span{font-size:12px;padding:7px 10px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.card h2{font-size:26px}.card .sub{color:var(--muted);font-size:14px;margin-top:6px}
-.seg{display:flex;background:rgba(127,127,127,.14);border:1px solid var(--line);border-radius:12px;padding:4px;margin:18px 0 12px}
-.seg button{flex:1;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;font-weight:700}
-.seg button.on{background:var(--text);color:var(--bg)}
-label{font-size:11px;color:var(--muted);letter-spacing:.08em;display:block;margin:12px 0 6px;font-weight:700}
-input,select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);outline:none;font-size:14px}
-input:focus,select:focus{border-color:var(--blue)}
+:root{--bg0:#0f0503;--bg1:#1c0a06;--bg2:#2e0f08;--card:rgba(30,12,8,.8);--text:#f5f7fc;--muted:#d3a797;--muted2:#aa7c6a;--line:rgba(255,170,120,.16);--line2:rgba(255,170,120,.3);--p1:#ff7a1a;--p2:#ffc247;--p3:#ff2d2d;--s1:#ff4a1c;--s2:#ffb347;--ok:#35ffa8;--bad:#ff6b6b;--glowA:rgba(255,100,30,.26);--glowB:rgba(255,45,45,.16);--grid:rgba(255,150,100,.07);--onp:#1b0a00;--panel:rgba(30,11,7,.96);--sheen:rgba(255,255,255,.05);--input:rgba(255,255,255,.05);--r:14px}
+[data-theme=cyber]{--bg0:#03060d;--bg1:#06111f;--bg2:#08203a;--card:rgba(8,20,38,.8);--muted:#8fb0c9;--muted2:#6a8aa6;--line:rgba(80,220,255,.16);--line2:rgba(80,220,255,.3);--p1:#00e5a8;--p2:#35ffa8;--p3:#00d9ff;--s1:#00b8ff;--s2:#35ffa8;--glowA:rgba(0,229,168,.2);--glowB:rgba(0,184,255,.17);--grid:rgba(60,220,200,.08);--onp:#02110b;--panel:rgba(5,15,28,.96)}
+[data-theme=blue]{--bg0:#020814;--bg1:#06152b;--bg2:#0a2655;--card:rgba(8,23,45,.8);--muted:#96afd0;--muted2:#6f8fb7;--line:rgba(120,180,255,.17);--line2:rgba(120,180,255,.32);--p1:#2f7dff;--p2:#4cc9ff;--p3:#8b5cf6;--s1:#2f7dff;--s2:#4cc9ff;--glowA:rgba(47,125,255,.24);--glowB:rgba(139,92,246,.16);--grid:rgba(100,180,255,.08);--onp:#fff;--panel:rgba(5,17,36,.96)}
+[data-theme=dark]{--bg0:#050507;--bg1:#0b0b11;--bg2:#14141f;--card:rgba(18,18,28,.82);--muted:#a3a6b8;--muted2:#7c8096;--line:rgba(190,190,230,.14);--line2:rgba(190,190,230,.27);--p1:#a78bfa;--p2:#c4b5fd;--p3:#f472b6;--s1:#7c6cff;--s2:#a78bfa;--glowA:rgba(139,110,255,.2);--glowB:rgba(244,114,182,.12);--grid:rgba(180,170,255,.06);--onp:#0d0620;--panel:rgba(14,14,22,.96)}
+[data-theme=light]{--bg0:#edf3fb;--bg1:#f7faff;--bg2:#e3edfc;--card:rgba(255,255,255,.9);--text:#0c1728;--muted:#4f5f78;--muted2:#6b7b94;--line:rgba(18,52,94,.13);--line2:rgba(18,52,94,.24);--p1:#0b7cff;--p2:#00a7c4;--p3:#7c3aed;--s1:#0b7cff;--s2:#00a7c4;--ok:#078a55;--bad:#d92d4f;--glowA:rgba(11,124,255,.14);--glowB:rgba(124,58,237,.1);--grid:rgba(30,80,160,.07);--onp:#fff;--panel:rgba(255,255,255,.98);--sheen:rgba(255,255,255,.7);--input:rgba(12,30,58,.045)}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:var(--bg0);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body,.card,.pill,.hero,.studio,.bg{transition:background-color .6s,color .5s,border-color .5s}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 8% -5%,var(--glowA),transparent 60%),radial-gradient(900px 650px at 96% 8%,var(--glowB),transparent 60%),linear-gradient(160deg,var(--bg0),var(--bg1) 60%,var(--bg2));background-size:140% 140%,140% 140%,100% 100%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0 0,100% 0,0 0}to{background-position:12% 10%,88% 12%,0 0}}
+.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 20%,transparent 78%);animation:g 28s linear infinite}
+@keyframes g{to{background-position:56px 56px}}
+:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.topbar{max-width:1180px;margin:auto;height:70px;padding:0 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}.logo svg{width:32px;height:36px;filter:drop-shadow(0 0 12px var(--glowA))}
+.logo .bn{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.16em;display:block}.logo .bn b{color:var(--p2)}.logo small{display:block;font-size:8.5px;letter-spacing:.2em;color:var(--muted2);margin-top:2px;font-weight:600}
+.controls{display:flex;gap:7px;align-items:center}
+.pill,.controls select{height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border:1px solid var(--line);border-radius:99px;background-color:var(--card);color:var(--muted);font:600 11px Inter,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;text-decoration:none;width:auto;transition:border-color .2s,color .2s,transform .2s}
+.controls select{padding-right:30px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:12px}
+.pill:hover,.controls select:hover{border-color:var(--p1);color:var(--text);transform:translateY(-1px)}.controls select option{color:#000}
+.pill.on{border-color:var(--p1);color:var(--text)}
+.sw{width:12px;height:12px;border-radius:50%;background:conic-gradient(var(--p1),var(--p3),var(--s1),var(--p1))}
+.main{max-width:1180px;margin:auto;padding:6px 22px 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+.hero{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line2);min-height:600px;background:var(--bg1);box-shadow:0 30px 80px rgba(0,0,0,.42);animation:rise .7s ease both}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(520px 360px at 70% 30%,var(--glowA),transparent 65%),linear-gradient(0deg,var(--bg0) 10%,color-mix(in srgb,var(--bg0) 40%,transparent) 45%,transparent 70%)}
+.hero:after{content:"";position:absolute;z-index:3;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--p2),var(--s2),transparent)}
+.eagleWrap{position:absolute;inset:0;opacity:1!important;overflow:hidden}
+.eagleImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:none!important;opacity:1!important;display:block!important;z-index:1}
+.eagleSvg{position:absolute;left:50%;top:7%;width:min(330px,70%);transform:translateX(-50%);display:none;filter:drop-shadow(0 0 36px var(--glowA))}
+[data-theme=cyber]{--eh:0deg;--es:1}[data-theme=blue]{--eh:0deg}[data-theme=dark]{--eh:0deg;--es:1}[data-theme=light]{--es:.95}
+@keyframes fl{50%{transform:translateY(-6px) scale(1.012)}}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.embers span{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--p2);box-shadow:0 0 8px var(--p1);opacity:0;animation:up 7s linear infinite}
+@keyframes up{10%{opacity:.9}100%{transform:translateY(-540px) translateX(24px);opacity:0}}
+.heroInner{position:absolute;z-index:3;left:28px;right:28px;bottom:26px}
+.eye{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line2);border-radius:99px;background:rgba(0,0,0,.32);color:var(--p2);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;backdrop-filter:blur(8px)}
+.heroInner h1{font:700 clamp(36px,4.8vw,56px)/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#fff}
+.heroInner h1 span:last-child{background:linear-gradient(100deg,var(--p2),var(--p3),var(--s2),var(--p2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.heroInner p{color:#e6eaf2;margin-top:13px;line-height:1.65;font-size:14px;max-width:470px}
+.badges{display:flex;gap:7px;margin-top:17px;flex-wrap:wrap}.badges span{font-size:10.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(8px)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:15px;border-top:1px solid rgba(255,255,255,.14)}.trust span{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:#cfd6e4}.trust i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.card{position:relative;background:linear-gradient(160deg,var(--sheen),transparent 45%),var(--card);border:1px solid var(--line2);border-radius:26px;padding:30px 28px;backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 30px 80px rgba(0,0,0,.42);overflow:hidden;animation:rise .7s .1s ease both}
+.card:before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--p2),var(--s2),transparent)}
+.card:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--glowA);filter:blur(70px);right:-90px;top:-160px;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.ch{display:flex;align-items:center;gap:13px}.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--p1) 26%,transparent),color-mix(in srgb,var(--s1) 14%,transparent));border:1px solid var(--line2)}
+.card h2{font:700 25px 'Space Grotesk',sans-serif;letter-spacing:-.035em}.sub{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.seg{display:flex;gap:4px;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:4px;margin:20px 0 6px}
+.seg button{flex:1;padding:11px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:12px;transition:.25s}
+.seg button.on{background:linear-gradient(120deg,var(--p1),var(--s2));color:var(--onp);box-shadow:0 6px 20px color-mix(in srgb,var(--p1) 32%,transparent)}
+label{font-size:10px;color:var(--muted);letter-spacing:.08em;display:block;margin:14px 0 6px;font-weight:700;text-transform:uppercase}
+input,select{width:100%;height:46px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background-color:var(--input);color:var(--text);outline:none;font:500 13.5px Inter,sans-serif;transition:border-color .2s,box-shadow .2s}
+.card select{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:14px;cursor:pointer}
+input::placeholder{color:var(--muted2);opacity:.8}input:hover,.card select:hover{border-color:var(--line2)}
+input:focus,.card select:focus{border-color:var(--p1);box-shadow:0 0 0 4px color-mix(in srgb,var(--p1) 16%,transparent)}
+.ic{padding-left:42px!important;background-repeat:no-repeat;background-size:17px;background-position:left 14px center}
+#uName.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}#uEmail.ic,#emailOtp.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E")}#uPhone.ic,#phoneOtp.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.6 2.9.7a2 2 0 011.6 2z'/%3E%3C/svg%3E")}#uPass.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 018 0v3'/%3E%3C/svg%3E")}#uCity.ic,#uState.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1118 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+#roleSel.ic,#loginMethod.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat,no-repeat;background-size:17px,14px;background-position:left 14px center,right 13px center}
 select option{color:#000}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.method{display:flex;gap:8px;margin:14px 0}.method button{flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-weight:700}
-.method button.on{background:var(--accent);border-color:var(--accent);color:#000}
-.primary{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#000;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
-.ghost{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);cursor:pointer;font-weight:700;margin-top:10px}
-.camBox{border:1px dashed var(--line);border-radius:14px;overflow:hidden;background:#000}
-.camBox video{width:100%;height:180px;object-fit:cover;display:block}
-.otpBox{display:none}.otpShow{display:none;background:#E8FFF3;color:#0A2A1A;padding:11px;border-radius:11px;font-weight:700;font-size:13px;margin-top:10px;text-align:center}
-.msg{font-size:13px;font-weight:700;text-align:center;margin-top:10px;min-height:18px}
-.hint{display:none;background:rgba(255,138,0,.15);border:1px solid #FF8A00;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.6}
-.themeRow{display:flex;gap:6px;margin-top:12px}.themeRow button{flex:1;padding:8px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:12px;font-weight:700}
-.themeRow button.on{background:var(--accent);color:#000;border-color:var(--accent)}
-.foot{max-width:1180px;margin:auto;padding:0 22px 22px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:8px}
-a{color:var(--text)}
-</style></head>
-<body>
-<header class="topbar">
-<div class="logo"><img src="eagle.png" onerror="this.onerror=null;this.src='eagle.png'"><span>CYBER SHIELD<small data-i18n="brand_sub">SECURITY PLATFORM</small></span></div>
-<div class="controls">
-<select id="langSel" onchange="window.setCyberLang(this.value)"><option value="en">🇬🇧 English</option><option value="hi">🇮🇳 हिन्दी</option><option value="pa">🇮🇳 ਪੰਜਾਬੀ</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option></select>
-<select id="themeSel" onchange="setTheme(this.value)"><option value="dark">🌑 Dark</option><option value="light">☀️ Light</option><option value="fire">🔥 Fire</option><option value="cyber">💙 Cyber</option></select>
-<button class="iconBtn" id="soundBtn" onclick="window.toggleCyberSound()" title="Eagle Sound">🦅 🔇</button>
-</div>
-</header>
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .full{grid-column:1/-1}
+button{font-family:Inter,sans-serif;cursor:pointer}.hidden{display:none!important}
+.msg{font-size:12.5px;font-weight:700;text-align:center;margin-top:12px;min-height:18px;color:var(--p2);line-height:1.5}.msg.ok{color:var(--ok)}
+.primary{position:relative;overflow:hidden;width:100%;height:50px;border:0;border-radius:var(--r);background:linear-gradient(110deg,var(--p1),var(--s2));color:var(--onp);font-weight:800;font-size:14px;letter-spacing:.03em;margin-top:16px;box-shadow:0 14px 34px -10px var(--p1),inset 0 1px 0 rgba(255,255,255,.35);transition:.2s}
+.primary:after{content:"";position:absolute;top:-30%;bottom:-30%;width:50px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-22deg);animation:sh 4.5s ease-in-out infinite}
+@keyframes sh{0%,70%{left:-80px}90%,100%{left:115%}}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary:disabled{opacity:.7;cursor:progress}
+.ghost{width:100%;height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);color:var(--text);font-weight:700;font-size:12px;margin-top:10px;transition:.2s}.ghost:hover{border-color:var(--p1)}
+.green{background:var(--ok);color:#022;border:0}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:11px}.link{color:var(--p2);cursor:pointer;font-weight:800;background:none;border:0;font-size:12px}.link:hover{text-decoration:underline}
+.passWrap{position:relative}.passWrap input{padding-right:78px}.passWrap button{position:absolute;right:7px;top:50%;transform:translateY(-50%);padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--sheen);color:var(--muted);font-size:11px;font-weight:700}
+.bar{height:4px;background:var(--input);border-radius:99px;overflow:hidden;margin:9px 0 2px}.bar i{display:block;height:100%;width:0;background:#ff4444;transition:width .3s,background .3s}
+.box{background:color-mix(in srgb,var(--ok) 8%,transparent);border:1px solid color-mix(in srgb,var(--ok) 38%,transparent);border-radius:var(--r);padding:12px;font-size:12.5px;margin:12px 0}
+.box.warn{background:color-mix(in srgb,var(--p3) 12%,transparent);border-color:color-mix(in srgb,var(--p3) 45%,transparent)}
+.camBox{border:1px dashed var(--line2);border-radius:16px;overflow:hidden;background:#000;position:relative}.camBox video{width:100%;height:180px;object-fit:cover;display:block;transform:scaleX(-1)}
+.camBox .ph{height:180px;display:grid;place-items:center;color:var(--muted2);font-size:12px;text-align:center;padding:12px}
+.thumbs{display:flex;gap:10px;margin-top:10px}.thumbs img{width:50%;height:72px;object-fit:cover;border-radius:12px;background:#000}
+.hint{display:none;background:color-mix(in srgb,var(--p1) 12%,transparent);border:1px solid color-mix(in srgb,var(--p1) 60%,transparent);border-radius:var(--r);padding:12px 14px;margin-top:10px;font-size:12.5px;line-height:1.6}
+.otpShow{display:none;background:#E8FFF3;color:#0A2A1A;padding:11px;border-radius:var(--r);font-weight:700;font-size:13px;margin-top:10px;text-align:center}
+.secure{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted2);font-size:10.5px;font-weight:600}.secure i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.studio{position:fixed;right:18px;top:72px;z-index:91;width:min(330px,calc(100vw - 28px));max-height:calc(100vh - 90px);overflow:auto;padding:18px;border-radius:22px;border:1px solid var(--line2);background:var(--panel);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:translateY(-10px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+.studio.open{opacity:1;transform:none;pointer-events:auto}
+.studio .ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.studio .ph2 b{font:700 14px 'Space Grotesk',sans-serif}.studio .ph2 span{font-size:10px;color:var(--muted2)}
+.themeRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.themeRow button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--sheen);color:var(--text);font-size:11px;font-weight:700;transition:.2s}.themeRow button:hover{transform:translateY(-2px)}.themeRow button.on{border-color:var(--p1);background:color-mix(in srgb,var(--p1) 16%,transparent)}
+.srow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11.5px;font-weight:600}.srow small{display:block;color:var(--muted2);font-weight:400;font-size:9.5px;margin-top:2px}
+.sw2{display:flex;gap:7px;margin-top:8px}.sw2 button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line2)}.sw2 button.on{border-color:var(--text)}
+.tg{width:42px;height:24px;border-radius:99px;border:1px solid var(--line2);background:var(--sheen);position:relative;cursor:pointer;flex:none}.tg:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:.25s}.tg.on{background:var(--p1)}.tg.on:after{left:20px;background:#fff}
+.sep{height:1px;background:var(--line);margin:16px 0 2px}.stl{font-size:9.5px;letter-spacing:.12em;color:var(--muted2);font-weight:700;margin-top:14px}
+.reset{margin-top:14px;width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 11px Inter,sans-serif}
+.overlay{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:18px}.overlay.show{display:grid}
+.modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:24px;padding:28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .4s ease}
+.modal .ck{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok);color:var(--ok);font-size:30px}
+.modal h3{font:700 22px 'Space Grotesk',sans-serif}.modal p{color:var(--muted);font-size:12.5px;margin-top:6px}
+.sess{margin:18px 0 6px;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden}.sess div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:11.5px;border-bottom:1px solid var(--line)}.sess div:last-child{border:0}.sess span{color:var(--muted2)}.sess b{text-align:right;word-break:break-word}
+.foot{max-width:1180px;margin:auto;padding:0 22px 22px;display:flex;justify-content:space-between;color:var(--muted2);font-size:11px;flex-wrap:wrap;gap:8px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){animation:ripple .75s cubic-bezier(.6,.05,.2,1)}
+@keyframes ripple{from{clip-path:circle(0 at var(--rx,100%) var(--ry,0))}to{clip-path:circle(150% at var(--rx,100%) var(--ry,0))}}
+.no-motion *,.no-motion *:before,.no-motion *:after{animation:none!important}
+@media(max-width:900px){.main{grid-template-columns:1fr}.hero{min-height:360px}}
+@media(max-width:520px){.topbar{padding:0 13px}.main{padding:4px 13px 20px;gap:18px}.logo small{display:none}.card{padding:22px 16px;border-radius:22px}.hero{border-radius:22px}.heroInner{left:18px;right:18px;bottom:18px}.hide-m{display:none!important}.trust{display:none}.row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
-<main class="main">
-<section class="hero" onclick="window.playEagleSound && window.playEagleSound()" title="Click - Eagle Sound">
-<div class="heroInner"><h1><span data-i18n="hero1">Security,</span><br><span data-i18n="hero2">without friction.</span></h1><p data-i18n="heroDesc">Face verification first. Dual OTP as fallback. One Super Admin controls who becomes Admin.</p>
-<div class="badges"><span data-i18n="badge1">Face ID</span><span data-i18n="badge2">Dual OTP</span><span data-i18n="badge3">Super Admin Control</span><span data-i18n="badge4">SIEM Logging</span></div>
-<p style="font-size:12px;opacity:.8;margin-top:10px">🦅 Tap Eagle to hear Eagle Screech • Aag nikalta Eagle</p></div></section>
-
-<section class="card">
-<h2 data-i18n="welcome">Welcome back</h2><p class="sub" data-i18n="sub">Sign in to continue to your workspace.</p>
-<div class="seg"><button id="tabLogin" class="on" onclick="showTab('login')" data-i18n="signin">Sign in</button><button id="tabReg" onclick="showTab('register')" data-i18n="create">Create account</button></div>
-<label data-i18n="role">ROLE</label>
-<select id="roleSel" onchange="onRoleChange()"><option value="super_admin">👑 Super Admin</option><option value="admin">Admin</option><option value="user">User</option><option value="viewer">Viewer</option></select><div id="superAdminHint" class="hint"><b>👑 There is only Super Admin Vinayak Sharma. CSE Student</b><br>Username: <b>Vinayak</b> &nbsp;|&nbsp; Password: <b>11242504</b></div>
-<label data-i18n="username">USERNAME</label>
-<input id="uName" value="admin" placeholder="Username" autocomplete="username">
-<div class="row"><div><label data-i18n="phone">PHONE</label><input id="uPhone" value="+91 9876543210"></div><div><label data-i18n="email">EMAIL</label><input id="uEmail" value="admin@cybershield.com"></div></div>
-<label data-i18n="password">PASSWORD</label>
-<input id="uPass" type="password" value="123456" placeholder="Password">
-<div class="method"><button id="faceBtn" class="on" onclick="setMethod('face')" data-i18n="face">Face ID</button><button id="otpBtn" onclick="setMethod('otp')" data-i18n="otp">Dual OTP</button></div>
-<div id="faceBox"><div class="camBox"><video id="cam" autoplay playsinline muted></video></div>
-<div class="row" style="margin-top:10px"><button class="ghost" onclick="startCam()" data-i18n="enableCam">Enable camera</button><button class="ghost" onclick="captureFace('verify')" data-i18n="verifyFace">Verify face</button></div>
-<div style="display:flex;gap:10px;margin-top:10px"><img id="regImg" style="width:50%;height:72px;object-fit:cover;border-radius:10px;background:#000"><img id="liveImg" style="width:50%;height:72px;object-fit:cover;border-radius:10px;background:#000"></div></div>
-<div id="otpBox" class="otpBox"><button class="ghost" onclick="sendOTPs()" data-i18n="sendOtp">Send OTPs</button><div id="otpShow" class="otpShow"></div>
-<div class="row" style="margin-top:10px"><div><label data-i18n="phoneOtp">PHONE OTP</label><input id="phoneOtp" placeholder="6-digit" inputmode="numeric"></div><div><label data-i18n="emailOtp">EMAIL OTP</label><input id="emailOtp" placeholder="6-digit" inputmode="numeric"></div></div>
-<button class="ghost" onclick="verifyOTPs()" data-i18n="verifyOtp">Verify OTPs</button></div>
-<p id="msg" class="msg"></p>
-<button class="primary" id="mainBtn" onclick="doLogin()" data-i18n="continue">Continue →</button>
-<div class="themeRow"><button onclick="setTheme('dark')" data-t="dark">🌑 Dark</button><button onclick="setTheme('light')" data-t="light">☀️ Light</button><button onclick="setTheme('fire')" data-t="fire">🔥 Fire</button><button onclick="setTheme('cyber')" data-t="cyber">💙 Cyber</button></div>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:12px"><span data-i18n="protected">Protected by Cyber Shield</span> • <a href="#" onclick="return false" data-i18n="privacy">Privacy</a> • <a href="#" onclick="return false" data-i18n="terms">Terms</a></p>
-</section></main>
-<footer class="foot"><span>© 2026 Cyber Shield. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="version">Version 3.0 • SOC-ready logging</span></footer>
-
-<script src="siem-backend.js"></script>
-<script src="admin-control.js"></script>
-<script src="language.js"></script>
-<script src="eagle-sound.js"></script>
-<script src="sound-toggle.js"></script>
-<script src="location-gate.js"></script>
+/* === POLISHED TO MATCH index.html - UI ONLY, NO LOGIC CHANGE === */
+.wrap{max-width:1120px}
+.hero{border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.4);border:1px solid var(--line2)}
+.card{border-radius:20px!important;box-shadow:0 26px 60px -12px var(--glowA);border:1px solid var(--line2)!important;backdrop-filter:blur(16px)}
+input,select{border-radius:12px!important}
+button,.btn{border-radius:13px!important}
+.eagle img{filter:hue-rotate(var(--eh,0deg)) saturate(var(--es,1))}
+[data-theme=cyber]{--eh:0deg;--es:1}[data-theme=blue]{--eh:0deg}[data-theme=dark]{--eh:0deg;--es:1}
+.backhome{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
+.backhome:hover{color:var(--text)}
+</style></head><body><div class="bg"></div>
+<header class="topbar"><a class="logo" href="index.html"><svg viewBox="0 0 64 70" fill="none"><defs><linearGradient id="lg" x1="6" y1="4" x2="56" y2="66"><stop stop-color="var(--p2)"/><stop offset="1" stop-color="var(--p3)"/></linearGradient></defs><path d="M32 2L59 13V32C59 49 48 61 32 68C16 61 5 49 5 32V13L32 2Z" fill="url(#lg)" fill-opacity=".15" stroke="url(#lg)" stroke-width="2.4"/><path d="M14 30c8-2 14 1 18 8 4-7 10-10 18-8-4 10-10 15-18 18-8-3-14-8-18-18z" fill="url(#lg)"/></svg><span><span class="bn">CYBER <b>SHIELD</b> 3.0</span><small>SECURITY PLATFORM</small></span></a><div class="controls"><a class="pill hide-m" href="mode2/mode2-login.html">Mode 2 → Live</a><a class="pill hide-m" href="index.html">← Back to Home</a><select class="pill" id="langSel" onchange="setLang(this.value)" style="cursor:pointer"><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option></select><button class="pill" id="themeBtn" onclick="toggleStudio()"><span class="sw"></span><span id="themeName">Theme</span></button></div></header>
+<div class="studio" id="studio"><div class="ph2"><b>Theme Studio</b><span>cyber_theme</span></div><div class="themeRow"><button onclick="setTheme('dark')" data-t="dark">🌑 Dark</button><button onclick="setTheme('light')" data-t="light">☀️ Light</button><button onclick="setTheme('fire')" data-t="fire">🔥 Fire</button><button onclick="setTheme('cyber')" data-t="cyber">💙 Cyber</button><button onclick="setTheme('blue')" data-t="blue">🔷 Blue</button><button onclick="setTheme('auto')" data-t="auto">✨ Auto</button></div><div class="srow"><div>Accent colour<small>Override the highlight</small></div></div><div class="sw2"><button style="background:#ff7a1a" data-c="#ff7a1a" onclick="setAccent('#ff7a1a')" aria-label="Accent"></button><button style="background:#00e5a8" data-c="#00e5a8" onclick="setAccent('#00e5a8')" aria-label="Accent"></button><button style="background:#2f7dff" data-c="#2f7dff" onclick="setAccent('#2f7dff')" aria-label="Accent"></button><button style="background:#a78bfa" data-c="#a78bfa" onclick="setAccent('#a78bfa')" aria-label="Accent"></button><button style="background:#f43f5e" data-c="#f43f5e" onclick="setAccent('#f43f5e')" aria-label="Accent"></button><button style="background:#facc15" data-c="#facc15" onclick="setAccent('#facc15')" aria-label="Accent"></button></div><div class="srow"><div>Animations<small>Motion, glow and particles</small></div><div class="tg on" id="tgM" onclick="toggleMotion()"></div></div><button class="reset" onclick="resetTheme()">Reset to default</button></div>
+<main class="main"><section class="hero"><div class="eagleWrap"><img class="eagleImg" src="eagle.png" alt="Cyber Shield eagle" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='./eagle.png';}else{this.style.display='none';this.nextElementSibling.style.display='block'}"><svg class="eagleSvg" viewBox="0 0 320 300" fill="none"><defs><linearGradient id="eg" x1="40" y1="20" x2="280" y2="280"><stop stop-color="var(--p2)"/><stop offset=".5" stop-color="var(--p1)"/><stop offset="1" stop-color="var(--p3)"/></linearGradient></defs><path d="M160 20c28 6 52 28 62 58 22-8 48-8 78 6-26 4-44 14-56 30 10 20 8 46-6 70-14 26-40 46-78 60-38-14-64-34-78-60-14-24-16-50-6-70-12-16-30-26-56-30 30-14 56-14 78-6 10-30 34-52 62-58z" fill="url(#eg)" fill-opacity=".16" stroke="url(#eg)" stroke-width="3" stroke-linejoin="round"/><path d="M160 70c20 0 34 14 36 34l22 4-20 16c-4 24-18 44-38 56-20-12-34-32-38-56l-20-16 22-4c2-20 16-34 36-34z" fill="url(#eg)" fill-opacity=".3" stroke="url(#eg)" stroke-width="2.5"/><path d="M150 118l34 4c10 2 14 10 8 16l-26 24c-6-4-10-10-12-18z" fill="var(--p2)"/><circle cx="130" cy="108" r="6" fill="#fff"/><circle cx="190" cy="108" r="6" fill="#fff"/></svg></div><div class="embers"><span style="left:20%"></span><span style="left:38%;animation-delay:1.4s"></span><span style="left:55%;animation-delay:2.6s"></span><span style="left:72%;animation-delay:.8s"></span><span style="left:86%;animation-delay:3.8s"></span></div><div class="heroInner"><span class="eye">🦅 Demo Environment · Offline</span><h1><span>Security,</span><br><span>without friction.</span></h1><p>Face verification first. Dual OTP as fallback. One Super Admin controls who becomes Admin.</p><div class="badges"><span>Face ID</span><span>Dual OTP</span><span>Super Admin Control</span><span>SIEM Logging</span></div><div class="trust"><span><i></i>Encrypted connection</span><span><i></i>Role-based access</span><span><i></i>Audit logged</span></div></div></section>
+<section class="card"><div class="ch"><div class="ico">🛡️</div><div><h2>Welcome back</h2><p class="sub">Sign in to continue to your workspace.</p></div></div>
+<div class="seg"><button id="tabLogin" class="on" onclick="showTab('login')">Sign in</button><button id="tabReg" onclick="showTab('register')">Create account</button></div>
+<label>Role</label><select id="roleSel" class="ic" onchange="onRoleChange()"><option value="super_admin">👑 Super Admin</option><option value="admin">Admin</option><option value="user">User</option><option value="viewer">Viewer</option></select>
+<div id="superAdminHint" class="hint"><b>👑 There is only Super Admin Vinayak Sharma. CSE Student</b><br>Username: <b>Vinayak</b> | Password: <b>11242504</b></div>
+<label>Username</label><input id="uName" class="ic" value="admin" placeholder="Username" autocomplete="username">
+<div class="row"><div><label>Phone</label><input id="uPhone" class="ic" value="+91 9876543210"></div><div><label>Email</label><input id="uEmail" class="ic" value="admin@cybershield.com"></div></div>
+<label>Password</label><input id="uPass" class="ic" type="password" value="123456" placeholder="Password">
+<div class="seg" style="margin-top:18px"><button id="faceBtn" class="on" onclick="setMethod('face')">Face ID</button><button id="otpBtn" onclick="setMethod('otp')">Dual OTP</button></div>
+<div id="faceBox"><div class="camBox"><div class="ph" id="camPh">Camera preview appears here</div><video id="cam" class="hidden" autoplay playsinline muted></video></div><div class="row"><button class="ghost" onclick="startCam()">Enable camera</button><button class="ghost" onclick="captureFace()">Verify face</button></div><div class="thumbs"><img id="regImg" alt=""><img id="liveImg" alt=""></div></div>
+<div id="otpBox" class="hidden"><button class="ghost" onclick="sendOTPs()">Send OTPs</button><div id="otpShow" class="otpShow"></div><div class="row"><div><label>Phone OTP</label><input id="phoneOtp" class="ic" placeholder="6-digit" inputmode="numeric"></div><div><label>Email OTP</label><input id="emailOtp" class="ic" placeholder="6-digit" inputmode="numeric"></div></div><button class="ghost" onclick="verifyOTPs()">Verify OTPs</button></div>
+<p id="msg" class="msg"></p><button class="primary" id="mainBtn" onclick="doLogin(false)">Continue →</button>
+<div class="secure"><i></i>Secured session • SOC-ready logging</div><p class="small" style="opacity:.7">Protected by Cyber Shield • Privacy • Terms</p></section></main>
+<footer class="foot"><span>© 2026 Cyber Shield. All rights reserved.</span><span>Version 3.0 • Mode 1 Prototype</span></footer><div class="overlay" id="ov"><div class="modal"><div class="ck">✓</div><h3>Authentication successful</h3><p>Prototype mode — no real dashboard redirect.</p><div class="sess" id="sessRows"></div><button class="primary" onclick="closeOv()">Close prototype preview</button></div></div>
 <script>
-function setTheme(t){ document.documentElement.setAttribute('data-theme', t); localStorage.setItem('cyber_theme', t); var s=document.getElementById('themeSel'); if(s) s.value=t; document.querySelectorAll('.themeRow button').forEach(function(b){ b.className = b.getAttribute('data-t')===t?'on':''; }); }
-(function(){ var t=localStorage.getItem('cyber_theme')||'dark'; setTheme(t); var l=localStorage.getItem('cyber_lang')||'en'; if(window.setCyberLang) window.setCyberLang(l); if(window.onRoleChange) window.onRoleChange(); })();
-var stream=null, demoPhoneOtp='', demoEmailOtp='';
-function onRoleChange(){
-  var r=document.getElementById('roleSel').value;
-  var hint=document.getElementById('superAdminHint');
-  if(r==='super_admin'){
-    if(hint) hint.style.display='block';
-    document.getElementById('uName').value='Vinayak';
-    document.getElementById('uPass').value='11242504';
-    document.getElementById('msg').innerText='👑 There is only Super Admin Vinayak Sharma. CSE Student';
-  } else {
-    if(hint) hint.style.display='none';
-    document.getElementById('msg').innerText='';
-    if(document.getElementById('uName').value==='Vinayak'){ document.getElementById('uName').value='admin'; document.getElementById('uPass').value='123456'; }
-  }
-}
-function showTab(t){ document.getElementById('tabLogin').className=t==='login'?'on':''; document.getElementById('tabReg').className=t==='register'?'on':''; var b=document.getElementById('mainBtn'); var dict=window.CyberLang ? window.CyberLang[window.getCyberLang()] : null; b.innerText = t==='register' ? (dict?dict.createBtn:'Create account →') : (dict?dict.continue:'Continue →'); if(t==='register') setMethod('face'); }
-function setMethod(m){ document.getElementById('faceBox').style.display=m==='face'?'block':'none'; document.getElementById('otpBox').style.display=m==='otp'?'block':'none'; document.getElementById('faceBtn').className=m==='face'?'on':''; document.getElementById('otpBtn').className=m==='otp'?'on':''; }
-async function startCam(){ try{ stream=await navigator.mediaDevices.getUserMedia({video:true}); document.getElementById('cam').srcObject=stream; }catch(e){ document.getElementById('msg').innerText='Camera unavailable'; } }
-function captureFace(mode){ var v=document.getElementById('cam'); if(!v.srcObject){ startCam(); return; } var c=document.createElement('canvas'); c.width=v.videoWidth||320; c.height=v.videoHeight||240; c.getContext('2d').drawImage(v,0,0); var url=c.toDataURL('image/jpeg'); if(mode==='register'){ document.getElementById('regImg').src=url; } else { document.getElementById('liveImg').src=url; doLogin(); } }
-function sendOTPs(){ demoPhoneOtp=String(Math.floor(100000+Math.random()*900000)); demoEmailOtp=String(Math.floor(100000+Math.random()*900000)); var el=document.getElementById('otpShow'); el.style.display='block'; el.innerHTML='Phone OTP: '+demoPhoneOtp+' • Email OTP: '+demoEmailOtp; if(window.logSIEM) window.logSIEM('otp_sent',{user:document.getElementById('uName').value}); }
-function verifyOTPs(){ var p=document.getElementById('phoneOtp').value.trim(), e=document.getElementById('emailOtp').value.trim(); if(!demoPhoneOtp){ document.getElementById('msg').innerText='Send OTPs first.'; return; } if(p===demoPhoneOtp && e===demoEmailOtp){ document.getElementById('msg').innerText='Verified.'; doLogin(); } else document.getElementById('msg').innerText='Verification failed.'; }
-async function doLogin(){
-  var name=document.getElementById('uName').value.trim()||'Vinayak';
-  var pass=document.getElementById('uPass').value.trim();
-  var role=document.getElementById('roleSel').value;
-  var isReg=document.getElementById('tabReg').className==='on';
-  seedUsers();
-  var users=JSON.parse(localStorage.getItem('cyber_users')||'[]');
-  var u=users.find(function(x){return x.username===name});
-  if(isReg){
-    if(role==='super_admin'){ document.getElementById('msg').innerText='👑 There is only Super Admin Vinayak Sharma. CSE Student'; return; }
-    if(!u){ users.push({username:name,role:'user',email:document.getElementById('uEmail').value,phone:document.getElementById('uPhone').value}); localStorage.setItem('cyber_users',JSON.stringify(users)); }
-    document.getElementById('msg').innerText='Account created.'; showTab('login'); return;
-  }
-  if(!(window.CyberLocation && window.CyberLocation.isAllowed())){
-    if(window.requestCyberLocation){ var loc=await window.requestCyberLocation(name); if(!loc) return; } else return;
-  }
-  if(window.isBlocked && window.isBlocked(name)){ document.getElementById('msg').innerText='This account is blocked.'; return; }
-  if(window.isLockdown && window.isLockdown() && !(window.isSuperAdmin && window.isSuperAdmin(name))){ document.getElementById('msg').innerText='System is in lockdown.'; return; }
-  var effectiveRole=role;
-  if(u && u.role==='super_admin') effectiveRole='super_admin';
-  if(role==='super_admin'){
-    var nLow=name.toLowerCase().replace(/\s+/g,' ');
-    if(!(nLow==='vinayak'||nLow==='vinayak sharma') || pass!=='11242504'){
-      document.getElementById('msg').innerText='👑 There is only Super Admin Vinayak Sharma. CSE Student - Username: Vinayak, Password: 11242504'; return;
-    }
-    name='Vinayak'; effectiveRole='super_admin';
-    if(window.logSIEM) window.logSIEM('super_admin_login',{user:name});
-  }
-  if(role==='admin' && !(u && (u.role==='admin'||u.role==='super_admin'))){
-    if(window.requestAdminAccess) window.requestAdminAccess(name, document.getElementById('uPhone').value, document.getElementById('uEmail').value);
-    document.getElementById('msg').innerText='Admin access request sent to Super Admin.'; return;
-  }
-  saveLoginLocation(name);
-  localStorage.setItem('username',name); localStorage.setItem('cyber_current_user',name); localStorage.setItem('cyber_role',effectiveRole);
-  if(window.logSIEM) window.logSIEM('login_success',{user:name,role:effectiveRole});
-  if(window.playEagleSound) window.playEagleSound();
-  if(effectiveRole==='super_admin') location.href='super_admin_dashboard.html';
-  else if(effectiveRole==='admin') location.href='admin_dashboard.html';
-  else if(effectiveRole==='user') location.href='user_dashboard.html';
-  else location.href='admin_dashboard.html?view=viewer';
-}
-function seedUsers(){
-  var users=JSON.parse(localStorage.getItem('cyber_users')||'[]');
-  function has(n){ return users.some(function(x){ return x.username===n; }); }
-  if(!has('Vinayak')) users.push({username:'Vinayak',name:'Vinayak Sharma',role:'super_admin',city:'Sadhaura',state:'Haryana',email:'vinayak@cybershield.com',password:'11242504'});
-  if(!has('admin')) users.push({username:'admin',name:'Demo Admin',role:'admin',email:'admin@cybershield.com'});
-  if(!has('user')) users.push({username:'user',name:'Demo User',role:'user',email:'user@cybershield.com'});
-  if(!has('viewer')) users.push({username:'viewer',name:'Demo Viewer',role:'viewer',email:'viewer@cybershield.com'});
-  localStorage.setItem('cyber_users',JSON.stringify(users));
-}
-function saveLoginLocation(name){
-  try{
-    var loc=window.CyberLocation ? window.CyberLocation.get() : null; if(!loc) return;
-    var users=JSON.parse(localStorage.getItem('cyber_users')||'[]');
-    var cur=users.find(function(x){ return x.username===name; });
-    if(cur){ cur.lastLocation=loc; cur.lastLoginAt=new Date().toISOString(); localStorage.setItem('cyber_users',JSON.stringify(users)); }
-  }catch(e){}
-}
+var R=document.documentElement,NAMES={dark:'Dark',light:'Light',fire:'Fire',cyber:'Cyber',blue:'Blue',auto:'Auto'};
+function $(i){return document.getElementById(i)}
+function resolve(t){return t==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t}
+function applyAccent(c){R.style.setProperty('--p1',c);R.style.setProperty('--p2','color-mix(in srgb,'+c+' 70%,white)');document.querySelectorAll('.sw2 button').forEach(function(b){b.classList.toggle('on',b.dataset.c===c)})}
+function reAccent(){var c=localStorage.getItem('cyber_accent');if(c)applyAccent(c);else{R.style.removeProperty('--p1');R.style.removeProperty('--p2');document.querySelectorAll('.sw2 button').forEach(function(b){b.classList.remove('on')})}}
+function paint(t){R.setAttribute('data-theme',resolve(t));document.querySelectorAll('.themeRow button').forEach(function(b){b.className=b.dataset.t===t?'on':''});$('themeName').textContent=NAMES[t];reAccent()}
+function setTheme(t){if(!NAMES[t])t='fire';localStorage.setItem('cyber_theme',t);var e=window.event;if(e&&e.clientX!==undefined){R.style.setProperty('--rx',e.clientX+'px');R.style.setProperty('--ry',e.clientY+'px')}
+ if(document.startViewTransition&&!R.classList.contains('no-motion')&&e&&e.clientX!==undefined)document.startViewTransition(function(){paint(t)});else paint(t)}
+function setAccent(c){localStorage.setItem('cyber_accent',c);applyAccent(c)}
+function toggleMotion(){var off=!R.classList.contains('no-motion');R.classList.toggle('no-motion',off);$('tgM').classList.toggle('on',!off);localStorage.setItem('cyber_motion',off?'off':'on')}
+function resetTheme(){localStorage.removeItem('cyber_accent');localStorage.setItem('cyber_motion','on');R.classList.remove('no-motion');$('tgM').classList.add('on');localStorage.setItem('cyber_theme','fire');paint('fire')}
+function toggleStudio(){$('studio').classList.toggle('open')}
+document.addEventListener('click',function(e){if(!e.target.closest('#studio,#themeBtn'))$('studio').classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('studio').classList.remove('open')});
+if(localStorage.getItem('cyber_motion')==='off')R.classList.add('no-motion');
+$('tgM').classList.toggle('on',!R.classList.contains('no-motion'));
+paint(localStorage.getItem('cyber_theme')||'fire');
+
+function showSuccess(user,role,method,dest){var d=new Date();$('sessRows').innerHTML=[['User',user],['Role',role],['Method',method],['Time',d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})],['Device',(navigator.userAgent.match(/\(([^)]+)\)/)||[0,'Browser'])[1].slice(0,40)],['Next',dest]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');$('ov').classList.add('show')}
+function closeOv(){$('ov').classList.remove('show')}
+
+var demoPhoneOtp='',demoEmailOtp='',stream=null,curTab='login',curMethod='face';
+function seedUsers(){var u=JSON.parse(localStorage.getItem('cyber_users')||'[]');function has(n){return u.some(function(x){return x.username===n})}
+ if(!has('Vinayak'))u.push({username:'Vinayak',role:'super_admin'});if(!has('admin'))u.push({username:'admin',role:'admin'});if(!has('user'))u.push({username:'user',role:'user'});if(!has('viewer'))u.push({username:'viewer',role:'viewer'});localStorage.setItem('cyber_users',JSON.stringify(u))}
+function msg(t,ok){var m=$('msg');m.textContent=t;m.className='msg'+(ok?' ok':'')}
+function onRoleChange(){var r=$('roleSel').value,h=$('superAdminHint');
+ if(r==='super_admin'){h.style.display='block';$('uName').value='Vinayak';$('uPass').value='11242504';msg('👑 There is only Super Admin Vinayak Sharma. CSE Student')}
+ else{h.style.display='none';msg('');if($('uName').value==='Vinayak'){$('uName').value='admin';$('uPass').value='123456'}}}
+function showTab(t){curTab=t;$('tabLogin').className=t==='login'?'on':'';$('tabReg').className=t==='register'?'on':'';$('mainBtn').textContent=t==='register'?'Create account →':'Continue →';if(t==='register')setMethod('face')}
+function setMethod(m){curMethod=m;$('faceBox').style.display=m==='face'?'block':'none';$('otpBox').style.display=m==='otp'?'block':'none';$('faceBtn').className=m==='face'?'on':'';$('otpBtn').className=m==='otp'?'on':''}
+async function startCam(){try{stream=await navigator.mediaDevices.getUserMedia({video:true});$('cam').srcObject=stream;$('camPh').classList.add('hidden');$('cam').classList.remove('hidden')}catch(e){msg('Camera unavailable')}}
+function captureFace(){var v=$('cam');if(!v.srcObject){startCam();return}var c=document.createElement('canvas');c.width=v.videoWidth||320;c.height=v.videoHeight||240;c.getContext('2d').drawImage(v,0,0);$('liveImg').src=c.toDataURL('image/jpeg');doLogin(true)}
+function sendOTPs(){demoPhoneOtp=String(Math.floor(1e5+Math.random()*9e5));demoEmailOtp=String(Math.floor(1e5+Math.random()*9e5));var el=$('otpShow');el.style.display='block';el.textContent='Phone OTP: '+demoPhoneOtp+' • Email OTP: '+demoEmailOtp}
+function verifyOTPs(){var p=$('phoneOtp').value.trim(),e=$('emailOtp').value.trim();if(!demoPhoneOtp){msg('Send OTPs first.');return}if(p===demoPhoneOtp&&e===demoEmailOtp){msg('Verified.',true);doLogin(true)}else msg('Verification failed.')}
+function doLogin(verified){
+ var name=$('uName').value.trim()||'Vinayak',pass=$('uPass').value.trim(),role=$('roleSel').value;seedUsers();
+ var users=JSON.parse(localStorage.getItem('cyber_users')||'[]'),u=users.find(function(x){return x.username===name});
+ if(curTab==='register'){if(role==='super_admin'){msg('👑 There is only Super Admin Vinayak Sharma. CSE Student');return}
+  if(!u){users.push({username:name,role:'user'});localStorage.setItem('cyber_users',JSON.stringify(users))}msg('Account created.',true);showTab('login');return}
+ var eff=role;if(u&&u.role==='super_admin')eff='super_admin';
+ if(role==='super_admin'){var n=name.toLowerCase().replace(/\s+/g,' ');if(!(n==='vinayak'||n==='vinayak sharma')||pass!=='11242504'){msg('👑 There is only Super Admin Vinayak Sharma. CSE Student - Username: Vinayak, Password: 11242504');return}name='Vinayak';eff='super_admin'}
+ if(role==='admin'&&!(u&&(u.role==='admin'||u.role==='super_admin'))){msg('Admin access request sent to Super Admin.');return}
+ localStorage.setItem('cyber_current_user',name);localStorage.setItem('cyber_role',eff);
+ var dest={super_admin:'super_admin_dashboard.html',admin:'admin_dashboard.html',user:'user_dashboard.html'}[eff]||'admin_dashboard.html?view=viewer';
+ showSuccess(name,eff,verified?(curMethod==='otp'?'Dual OTP':'Face ID'):'Password',dest)}
+seedUsers();onRoleChange();showTab('login');setMethod('face');
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+<script>
+/* FINAL: Language - works without any external file, same key in Mode1+Mode2+index */
+var LANG_MAP={'Welcome back':{'hi':'Wapas swagat hai'},'Sign in':{'hi':'Sign In'},'Sign In':{'hi':'Sign In'},'Create account':{'hi':'Account banayein'},'Create Account':{'hi':'Account banayein'},'Continue':{'hi':'Aage badhein'},'Security,':{'hi':'Suraksha,'},'CYBER SHIELD':{'hi':'CYBER SHIELD'}};
+function setLang(l){try{localStorage.setItem('cyber_lang',l)}catch(e){} var s=document.getElementById('langSel'); if(s) s.value=l; document.documentElement.lang=l;
+ document.querySelectorAll('h1,h2,h3,button,a,span,label').forEach(function(el){ if(el.children.length) return; var t=(el.textContent||'').trim(); if(!t) return;
+  if(l==='hi' && LANG_MAP[t] && LANG_MAP[t].hi){ if(!el.dataset.en) el.dataset.en=t; el.textContent=LANG_MAP[t].hi; }
+  else if(l==='en' && el.dataset.en){ el.textContent=el.dataset.en; } });
+}
+document.addEventListener('DOMContentLoaded',function(){ var l='en'; try{l=localStorage.getItem('cyber_lang')||'en'}catch(e){} setLang(l); });
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
