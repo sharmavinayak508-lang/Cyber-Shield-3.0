@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en"><head><style>
+<!DOCTYPE html><html lang="en" data-theme="fire"><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -20,320 +19,217 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber Shield — Sign In</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#050a14">
-<style>
-:root{--bg:#050a14;--card:rgba(10,22,40,.95);--input:#0f1f3a;--text:#fff;--muted:#9fb0cc;--border:#00d4ff;--accent:var(--accentColor,#00d4ff)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:560px;margin:18px auto;padding:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
-h1{text-align:center;color:#ffaa00;margin:4px 0}.sub{text-align:center;color:var(--muted);font-size:13px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
-select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:var(--input);color:var(--text);margin:6px 0;font-size:14px}
-button{cursor:pointer;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:14px}
-.blue{background:var(--accent);color:#000}.green{background:#00ff88;color:#000}.orange{background:#ff8800;color:#fff}.ghost{background:transparent;border:1px solid var(--accent);color:var(--text)}
-.tabs{display:flex;gap:8px}.tabs button{flex:1;background:var(--input);color:var(--text)}.tabs button.active{background:var(--accent);color:#000}
-.msg{text-align:center;font-weight:700;min-height:18px;margin:8px 0;color:#ffb347}.msg.ok{color:#00ff88}
-.bar{height:4px;background:#222;border-radius:99px;overflow:hidden;margin:2px 0 4px}.bar i{display:block;height:100%;background:#ff4444;width:0}
-.box{background:rgba(0,255,136,.08);border:1px solid #00aa77;border-radius:10px;padding:10px;font-size:13px;margin:8px 0}
-.small{font-size:12px;color:var(--muted);text-align:center}.lbl{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin:10px 0 0}.link{color:var(--accent);cursor:pointer;font-weight:800}
-.passWrap{position:relative}.passWrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:6px 9px;font-size:12px}
-.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(0,212,255,.16);font-size:11px;font-weight:800}
-.hidden{display:none}
-</style></head>
-<body><div class="wrap"><div class="card">
-<div style="text-align:center"><div style="font-size:34px">🛡️</div>
-<h1>CYBER SHIELD</h1>
-<p class="sub" id="welcomeText">Welcome back. Sign in to your account.</p></div>
-<div id="broadcastBar" class="box hidden"></div><div id="lockdownBar" class="box hidden"></div>
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cyber Shield — Mode 2 Prototype</title><script>try{if(!localStorage.getItem('cyber_theme'))localStorage.setItem('cyber_theme','fire')}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg0:#0f0503;--bg1:#1c0a06;--bg2:#2e0f08;--card:rgba(30,12,8,.8);--text:#f5f7fc;--muted:#d3a797;--muted2:#aa7c6a;--line:rgba(255,170,120,.16);--line2:rgba(255,170,120,.3);--p1:#ff7a1a;--p2:#ffc247;--p3:#ff2d2d;--s1:#ff4a1c;--s2:#ffb347;--ok:#35ffa8;--bad:#ff6b6b;--glowA:rgba(255,100,30,.26);--glowB:rgba(255,45,45,.16);--grid:rgba(255,150,100,.07);--onp:#1b0a00;--panel:rgba(30,11,7,.96);--sheen:rgba(255,255,255,.05);--input:rgba(255,255,255,.05);--r:14px}
+[data-theme=cyber]{--bg0:#03060d;--bg1:#06111f;--bg2:#08203a;--card:rgba(8,20,38,.8);--muted:#8fb0c9;--muted2:#6a8aa6;--line:rgba(80,220,255,.16);--line2:rgba(80,220,255,.3);--p1:#00e5a8;--p2:#35ffa8;--p3:#00d9ff;--s1:#00b8ff;--s2:#35ffa8;--glowA:rgba(0,229,168,.2);--glowB:rgba(0,184,255,.17);--grid:rgba(60,220,200,.08);--onp:#02110b;--panel:rgba(5,15,28,.96)}
+[data-theme=blue]{--bg0:#020814;--bg1:#06152b;--bg2:#0a2655;--card:rgba(8,23,45,.8);--muted:#96afd0;--muted2:#6f8fb7;--line:rgba(120,180,255,.17);--line2:rgba(120,180,255,.32);--p1:#2f7dff;--p2:#4cc9ff;--p3:#8b5cf6;--s1:#2f7dff;--s2:#4cc9ff;--glowA:rgba(47,125,255,.24);--glowB:rgba(139,92,246,.16);--grid:rgba(100,180,255,.08);--onp:#fff;--panel:rgba(5,17,36,.96)}
+[data-theme=dark]{--bg0:#050507;--bg1:#0b0b11;--bg2:#14141f;--card:rgba(18,18,28,.82);--muted:#a3a6b8;--muted2:#7c8096;--line:rgba(190,190,230,.14);--line2:rgba(190,190,230,.27);--p1:#a78bfa;--p2:#c4b5fd;--p3:#f472b6;--s1:#7c6cff;--s2:#a78bfa;--glowA:rgba(139,110,255,.2);--glowB:rgba(244,114,182,.12);--grid:rgba(180,170,255,.06);--onp:#0d0620;--panel:rgba(14,14,22,.96)}
+[data-theme=light]{--bg0:#edf3fb;--bg1:#f7faff;--bg2:#e3edfc;--card:rgba(255,255,255,.9);--text:#0c1728;--muted:#4f5f78;--muted2:#6b7b94;--line:rgba(18,52,94,.13);--line2:rgba(18,52,94,.24);--p1:#0b7cff;--p2:#00a7c4;--p3:#7c3aed;--s1:#0b7cff;--s2:#00a7c4;--ok:#078a55;--bad:#d92d4f;--glowA:rgba(11,124,255,.14);--glowB:rgba(124,58,237,.1);--grid:rgba(30,80,160,.07);--onp:#fff;--panel:rgba(255,255,255,.98);--sheen:rgba(255,255,255,.7);--input:rgba(12,30,58,.045)}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:var(--bg0);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body,.card,.pill,.hero,.studio,.bg{transition:background-color .6s,color .5s,border-color .5s}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 8% -5%,var(--glowA),transparent 60%),radial-gradient(900px 650px at 96% 8%,var(--glowB),transparent 60%),linear-gradient(160deg,var(--bg0),var(--bg1) 60%,var(--bg2));background-size:140% 140%,140% 140%,100% 100%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0 0,100% 0,0 0}to{background-position:12% 10%,88% 12%,0 0}}
+.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 20%,transparent 78%);animation:g 28s linear infinite}
+@keyframes g{to{background-position:56px 56px}}
+:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.topbar{max-width:1180px;margin:auto;height:70px;padding:0 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}.logo svg{width:32px;height:36px;filter:drop-shadow(0 0 12px var(--glowA))}
+.logo .bn{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.16em;display:block}.logo .bn b{color:var(--p2)}.logo small{display:block;font-size:8.5px;letter-spacing:.2em;color:var(--muted2);margin-top:2px;font-weight:600}
+.controls{display:flex;gap:7px;align-items:center}
+.pill,.controls select{height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border:1px solid var(--line);border-radius:99px;background-color:var(--card);color:var(--muted);font:600 11px Inter,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;text-decoration:none;width:auto;transition:border-color .2s,color .2s,transform .2s}
+.controls select{padding-right:30px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:12px}
+.pill:hover,.controls select:hover{border-color:var(--p1);color:var(--text);transform:translateY(-1px)}.controls select option{color:#000}
+.pill.on{border-color:var(--p1);color:var(--text)}
+.sw{width:12px;height:12px;border-radius:50%;background:conic-gradient(var(--p1),var(--p3),var(--s1),var(--p1))}
+.main{max-width:1180px;margin:auto;padding:6px 22px 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+.hero{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line2);min-height:600px;background:var(--bg1);box-shadow:0 30px 80px rgba(0,0,0,.42);animation:rise .7s ease both}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(520px 360px at 70% 30%,var(--glowA),transparent 65%),linear-gradient(0deg,var(--bg0) 10%,color-mix(in srgb,var(--bg0) 40%,transparent) 45%,transparent 70%)}
+.hero:after{content:"";position:absolute;z-index:3;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--p2),var(--s2),transparent)}
+.eagleWrap{position:absolute;inset:0;opacity:1!important;overflow:hidden}
+.eagleImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:none!important;opacity:1!important;display:block!important;z-index:1}
+.eagleSvg{position:absolute;left:50%;top:7%;width:min(330px,70%);transform:translateX(-50%);display:none;filter:drop-shadow(0 0 36px var(--glowA))}
+[data-theme=cyber]{--eh:0deg;--es:1}[data-theme=blue]{--eh:0deg}[data-theme=dark]{--eh:0deg;--es:1}[data-theme=light]{--es:.95}
+@keyframes fl{50%{transform:translateY(-6px) scale(1.012)}}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.embers span{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--p2);box-shadow:0 0 8px var(--p1);opacity:0;animation:up 7s linear infinite}
+@keyframes up{10%{opacity:.9}100%{transform:translateY(-540px) translateX(24px);opacity:0}}
+.heroInner{position:absolute;z-index:3;left:28px;right:28px;bottom:26px}
+.eye{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line2);border-radius:99px;background:rgba(0,0,0,.32);color:var(--p2);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;backdrop-filter:blur(8px)}
+.heroInner h1{font:700 clamp(36px,4.8vw,56px)/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#fff}
+.heroInner h1 span:last-child{background:linear-gradient(100deg,var(--p2),var(--p3),var(--s2),var(--p2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.heroInner p{color:#e6eaf2;margin-top:13px;line-height:1.65;font-size:14px;max-width:470px}
+.badges{display:flex;gap:7px;margin-top:17px;flex-wrap:wrap}.badges span{font-size:10.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(8px)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:15px;border-top:1px solid rgba(255,255,255,.14)}.trust span{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:#cfd6e4}.trust i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.card{position:relative;background:linear-gradient(160deg,var(--sheen),transparent 45%),var(--card);border:1px solid var(--line2);border-radius:26px;padding:30px 28px;backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 30px 80px rgba(0,0,0,.42);overflow:hidden;animation:rise .7s .1s ease both}
+.card:before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--p2),var(--s2),transparent)}
+.card:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--glowA);filter:blur(70px);right:-90px;top:-160px;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.ch{display:flex;align-items:center;gap:13px}.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--p1) 26%,transparent),color-mix(in srgb,var(--s1) 14%,transparent));border:1px solid var(--line2)}
+.card h2{font:700 25px 'Space Grotesk',sans-serif;letter-spacing:-.035em}.sub{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.seg{display:flex;gap:4px;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:4px;margin:20px 0 6px}
+.seg button{flex:1;padding:11px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:12px;transition:.25s}
+.seg button.on{background:linear-gradient(120deg,var(--p1),var(--s2));color:var(--onp);box-shadow:0 6px 20px color-mix(in srgb,var(--p1) 32%,transparent)}
+label{font-size:10px;color:var(--muted);letter-spacing:.08em;display:block;margin:14px 0 6px;font-weight:700;text-transform:uppercase}
+input,select{width:100%;height:46px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background-color:var(--input);color:var(--text);outline:none;font:500 13.5px Inter,sans-serif;transition:border-color .2s,box-shadow .2s}
+.card select{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:14px;cursor:pointer}
+input::placeholder{color:var(--muted2);opacity:.8}input:hover,.card select:hover{border-color:var(--line2)}
+input:focus,.card select:focus{border-color:var(--p1);box-shadow:0 0 0 4px color-mix(in srgb,var(--p1) 16%,transparent)}
+.ic{padding-left:42px!important;background-repeat:no-repeat;background-size:17px;background-position:left 14px center}
+#uName.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}#uEmail.ic,#emailOtp.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E")}#uPhone.ic,#phoneOtp.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.6 2.9.7a2 2 0 011.6 2z'/%3E%3C/svg%3E")}#uPass.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 018 0v3'/%3E%3C/svg%3E")}#uCity.ic,#uState.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1118 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+#roleSel.ic,#loginMethod.ic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat,no-repeat;background-size:17px,14px;background-position:left 14px center,right 13px center}
+select option{color:#000}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .full{grid-column:1/-1}
+button{font-family:Inter,sans-serif;cursor:pointer}.hidden{display:none!important}
+.msg{font-size:12.5px;font-weight:700;text-align:center;margin-top:12px;min-height:18px;color:var(--p2);line-height:1.5}.msg.ok{color:var(--ok)}
+.primary{position:relative;overflow:hidden;width:100%;height:50px;border:0;border-radius:var(--r);background:linear-gradient(110deg,var(--p1),var(--s2));color:var(--onp);font-weight:800;font-size:14px;letter-spacing:.03em;margin-top:16px;box-shadow:0 14px 34px -10px var(--p1),inset 0 1px 0 rgba(255,255,255,.35);transition:.2s}
+.primary:after{content:"";position:absolute;top:-30%;bottom:-30%;width:50px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-22deg);animation:sh 4.5s ease-in-out infinite}
+@keyframes sh{0%,70%{left:-80px}90%,100%{left:115%}}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary:disabled{opacity:.7;cursor:progress}
+.ghost{width:100%;height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--input);color:var(--text);font-weight:700;font-size:12px;margin-top:10px;transition:.2s}.ghost:hover{border-color:var(--p1)}
+.green{background:var(--ok);color:#022;border:0}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:11px}.link{color:var(--p2);cursor:pointer;font-weight:800;background:none;border:0;font-size:12px}.link:hover{text-decoration:underline}
+.passWrap{position:relative}.passWrap input{padding-right:78px}.passWrap button{position:absolute;right:7px;top:50%;transform:translateY(-50%);padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--sheen);color:var(--muted);font-size:11px;font-weight:700}
+.bar{height:4px;background:var(--input);border-radius:99px;overflow:hidden;margin:9px 0 2px}.bar i{display:block;height:100%;width:0;background:#ff4444;transition:width .3s,background .3s}
+.box{background:color-mix(in srgb,var(--ok) 8%,transparent);border:1px solid color-mix(in srgb,var(--ok) 38%,transparent);border-radius:var(--r);padding:12px;font-size:12.5px;margin:12px 0}
+.box.warn{background:color-mix(in srgb,var(--p3) 12%,transparent);border-color:color-mix(in srgb,var(--p3) 45%,transparent)}
+.camBox{border:1px dashed var(--line2);border-radius:16px;overflow:hidden;background:#000;position:relative}.camBox video{width:100%;height:180px;object-fit:cover;display:block;transform:scaleX(-1)}
+.camBox .ph{height:180px;display:grid;place-items:center;color:var(--muted2);font-size:12px;text-align:center;padding:12px}
+.thumbs{display:flex;gap:10px;margin-top:10px}.thumbs img{width:50%;height:72px;object-fit:cover;border-radius:12px;background:#000}
+.hint{display:none;background:color-mix(in srgb,var(--p1) 12%,transparent);border:1px solid color-mix(in srgb,var(--p1) 60%,transparent);border-radius:var(--r);padding:12px 14px;margin-top:10px;font-size:12.5px;line-height:1.6}
+.otpShow{display:none;background:#E8FFF3;color:#0A2A1A;padding:11px;border-radius:var(--r);font-weight:700;font-size:13px;margin-top:10px;text-align:center}
+.secure{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted2);font-size:10.5px;font-weight:600}.secure i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.studio{position:fixed;right:18px;top:72px;z-index:91;width:min(330px,calc(100vw - 28px));max-height:calc(100vh - 90px);overflow:auto;padding:18px;border-radius:22px;border:1px solid var(--line2);background:var(--panel);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:translateY(-10px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+.studio.open{opacity:1;transform:none;pointer-events:auto}
+.studio .ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.studio .ph2 b{font:700 14px 'Space Grotesk',sans-serif}.studio .ph2 span{font-size:10px;color:var(--muted2)}
+.themeRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.themeRow button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--sheen);color:var(--text);font-size:11px;font-weight:700;transition:.2s}.themeRow button:hover{transform:translateY(-2px)}.themeRow button.on{border-color:var(--p1);background:color-mix(in srgb,var(--p1) 16%,transparent)}
+.srow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11.5px;font-weight:600}.srow small{display:block;color:var(--muted2);font-weight:400;font-size:9.5px;margin-top:2px}
+.sw2{display:flex;gap:7px;margin-top:8px}.sw2 button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line2)}.sw2 button.on{border-color:var(--text)}
+.tg{width:42px;height:24px;border-radius:99px;border:1px solid var(--line2);background:var(--sheen);position:relative;cursor:pointer;flex:none}.tg:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:.25s}.tg.on{background:var(--p1)}.tg.on:after{left:20px;background:#fff}
+.sep{height:1px;background:var(--line);margin:16px 0 2px}.stl{font-size:9.5px;letter-spacing:.12em;color:var(--muted2);font-weight:700;margin-top:14px}
+.reset{margin-top:14px;width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 11px Inter,sans-serif}
+.overlay{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:18px}.overlay.show{display:grid}
+.modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:24px;padding:28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .4s ease}
+.modal .ck{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok);color:var(--ok);font-size:30px}
+.modal h3{font:700 22px 'Space Grotesk',sans-serif}.modal p{color:var(--muted);font-size:12.5px;margin-top:6px}
+.sess{margin:18px 0 6px;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden}.sess div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:11.5px;border-bottom:1px solid var(--line)}.sess div:last-child{border:0}.sess span{color:var(--muted2)}.sess b{text-align:right;word-break:break-word}
+.foot{max-width:1180px;margin:auto;padding:0 22px 22px;display:flex;justify-content:space-between;color:var(--muted2);font-size:11px;flex-wrap:wrap;gap:8px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){animation:ripple .75s cubic-bezier(.6,.05,.2,1)}
+@keyframes ripple{from{clip-path:circle(0 at var(--rx,100%) var(--ry,0))}to{clip-path:circle(150% at var(--rx,100%) var(--ry,0))}}
+.no-motion *,.no-motion *:before,.no-motion *:after{animation:none!important}
+@media(max-width:900px){.main{grid-template-columns:1fr}.hero{min-height:360px}}
+@media(max-width:520px){.topbar{padding:0 13px}.main{padding:4px 13px 20px;gap:18px}.logo small{display:none}.card{padding:22px 16px;border-radius:22px}.hero{border-radius:22px}.heroInner{left:18px;right:18px;bottom:18px}.hide-m{display:none!important}.trust{display:none}.row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
-<div class="tabs"><button id="tabLogin" class="active" onclick="showTab('login')">Sign In</button><button id="tabReg" onclick="showTab('register')">Create Account</button></div>
-
-<input id="uName" placeholder="Full name" autocomplete="name">
-<input id="uEmail" type="email" placeholder="Email" autocomplete="email">
-<input id="uPhone" placeholder="Phone (optional)" autocomplete="tel">
-<input id="uCity" placeholder="City (optional)" autocomplete="address-level2">
-<input id="uState" placeholder="State (optional)" autocomplete="address-level1">
-<select id="roleSel"><option value="user">User</option><option value="admin">Request Admin access</option><option value="viewer">Viewer</option></select>
-
-<div class="passWrap"><input id="uPass" type="password" placeholder="Password" autocomplete="current-password">
-<button type="button" onclick="togglePass()">Show</button></div>
+/* === POLISHED TO MATCH index.html - UI ONLY, NO LOGIC CHANGE === */
+.wrap{max-width:1120px}
+.hero{border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.4);border:1px solid var(--line2)}
+.card{border-radius:20px!important;box-shadow:0 26px 60px -12px var(--glowA);border:1px solid var(--line2)!important;backdrop-filter:blur(16px)}
+input,select{border-radius:12px!important}
+button,.btn{border-radius:13px!important}
+.eagle img{filter:none!important;opacity:1!important}
+[data-theme=cyber]{--eh:0deg;--es:1}[data-theme=blue]{--eh:0deg}[data-theme=dark]{--eh:0deg;--es:1}
+.backhome{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none}
+.backhome:hover{color:var(--text)}
+</style></head><body><div class="bg"></div>
+<header class="topbar"><a class="logo" href="../index.html"><svg viewBox="0 0 64 70" fill="none"><defs><linearGradient id="lg" x1="6" y1="4" x2="56" y2="66"><stop stop-color="var(--p2)"/><stop offset="1" stop-color="var(--p3)"/></linearGradient></defs><path d="M32 2L59 13V32C59 49 48 61 32 68C16 61 5 49 5 32V13L32 2Z" fill="url(#lg)" fill-opacity=".15" stroke="url(#lg)" stroke-width="2.4"/><path d="M14 30c8-2 14 1 18 8 4-7 10-10 18-8-4 10-10 15-18 18-8-3-14-8-18-18z" fill="url(#lg)"/></svg><span><span class="bn">CYBER <b>SHIELD</b> 3.0</span><small>SECURITY PLATFORM</small></span></a><div class="controls"><a class="pill hide-m" href="../login.html">← Mode 1 Demo</a><a class="pill hide-m" href="../index.html">← Back to Home</a><select class="pill" id="langSel" onchange="setLang(this.value)" style="cursor:pointer"><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option></select><button class="pill" id="themeBtn" onclick="toggleStudio()"><span class="sw"></span><span id="themeName">Theme</span></button></div></header>
+<div class="studio" id="studio"><div class="ph2"><b>Theme Studio</b><span>cyber_theme</span></div><div class="themeRow"><button onclick="setTheme('dark')" data-t="dark">🌑 Dark</button><button onclick="setTheme('light')" data-t="light">☀️ Light</button><button onclick="setTheme('fire')" data-t="fire">🔥 Fire</button><button onclick="setTheme('cyber')" data-t="cyber">💙 Cyber</button><button onclick="setTheme('blue')" data-t="blue">🔷 Blue</button><button onclick="setTheme('auto')" data-t="auto">✨ Auto</button></div><div class="srow"><div>Accent colour<small>Override the highlight</small></div></div><div class="sw2"><button style="background:#ff7a1a" data-c="#ff7a1a" onclick="setAccent('#ff7a1a')" aria-label="Accent"></button><button style="background:#00e5a8" data-c="#00e5a8" onclick="setAccent('#00e5a8')" aria-label="Accent"></button><button style="background:#2f7dff" data-c="#2f7dff" onclick="setAccent('#2f7dff')" aria-label="Accent"></button><button style="background:#a78bfa" data-c="#a78bfa" onclick="setAccent('#a78bfa')" aria-label="Accent"></button><button style="background:#f43f5e" data-c="#f43f5e" onclick="setAccent('#f43f5e')" aria-label="Accent"></button><button style="background:#facc15" data-c="#facc15" onclick="setAccent('#facc15')" aria-label="Accent"></button></div><div class="srow"><div>Animations<small>Motion, glow and particles</small></div><div class="tg on" id="tgM" onclick="toggleMotion()"></div></div><div class="stl">PROTOTYPE CONTROLS</div><div class="srow"><div>Broadcast bar<small>Show announcement</small></div><div class="tg" id="tgB" onclick="setFlag('broadcast',!this.classList.contains('on'))"></div></div><div class="srow"><div>Lockdown mode<small>Only Super Admin can sign in</small></div><div class="tg" id="tgL" onclick="setFlag('lockdown',!this.classList.contains('on'))"></div></div><div class="small" style="text-align:left;margin-top:12px">Demo login: <b>demo@cybershield.com</b> / <b>Demo@1234</b></div><button class="reset" onclick="resetTheme()">Reset to default</button></div>
+<main class="main"><section class="hero"><div class="eagleWrap"><img class="eagleImg" src="../eagle.png" alt="Cyber Shield eagle" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='eagle.png';}else{this.style.display='none';this.nextElementSibling.style.display='block'}"><svg class="eagleSvg" viewBox="0 0 320 300" fill="none"><defs><linearGradient id="eg" x1="40" y1="20" x2="280" y2="280"><stop stop-color="var(--p2)"/><stop offset=".5" stop-color="var(--p1)"/><stop offset="1" stop-color="var(--p3)"/></linearGradient></defs><path d="M160 20c28 6 52 28 62 58 22-8 48-8 78 6-26 4-44 14-56 30 10 20 8 46-6 70-14 26-40 46-78 60-38-14-64-34-78-60-14-24-16-50-6-70-12-16-30-26-56-30 30-14 56-14 78-6 10-30 34-52 62-58z" fill="url(#eg)" fill-opacity=".16" stroke="url(#eg)" stroke-width="3" stroke-linejoin="round"/><path d="M160 70c20 0 34 14 36 34l22 4-20 16c-4 24-18 44-38 56-20-12-34-32-38-56l-20-16 22-4c2-20 16-34 36-34z" fill="url(#eg)" fill-opacity=".3" stroke="url(#eg)" stroke-width="2.5"/><path d="M150 118l34 4c10 2 14 10 8 16l-26 24c-6-4-10-10-12-18z" fill="var(--p2)"/><circle cx="130" cy="108" r="6" fill="#fff"/><circle cx="190" cy="108" r="6" fill="#fff"/></svg></div><div class="embers"><span style="left:20%"></span><span style="left:38%;animation-delay:1.4s"></span><span style="left:55%;animation-delay:2.6s"></span><span style="left:72%;animation-delay:.8s"></span><span style="left:86%;animation-delay:3.8s"></span></div><div class="heroInner"><span class="eye">🦅 Live Cloud Platform</span><h1><span>Security,</span><br><span>without friction.</span></h1><p>Firebase-backed authentication with biometric sign-in, location verification and a full audit trail.</p><div class="badges"><span>Firebase Auth</span><span>Face Scan</span><span>Location Verified</span><span>SIEM Logging</span></div><div class="trust"><span><i></i>Encrypted connection</span><span><i></i>Role-based access</span><span><i></i>Audit logged</span></div></div></section>
+<section class="card"><div class="ch"><div class="ico">🛡️</div><div><h2>CYBER SHIELD</h2><p class="sub" id="welcomeText">Welcome back. Sign in to your account.</p></div></div>
+<div id="broadcastBar" class="box hidden"></div><div id="lockdownBar" class="box warn hidden"></div>
+<div class="seg"><button id="tabLogin" class="on" onclick="showTab('login')">Sign In</button><button id="tabReg" onclick="showTab('register')">Create Account</button></div>
+<div class="grid2"><input id="uName" class="ic full" placeholder="Full name" autocomplete="name"><input id="uEmail" class="ic full" type="email" placeholder="Email" autocomplete="email" value="demo@cybershield.com"><input id="uPhone" class="ic" placeholder="Phone (optional)" autocomplete="tel"><input id="uCity" class="ic" placeholder="City (optional)" autocomplete="address-level2"><input id="uState" class="ic" placeholder="State (optional)" autocomplete="address-level1"><select id="roleSel" class="ic"><option value="user">User</option><option value="admin">Request Admin access</option><option value="viewer">Viewer</option></select></div>
+<div class="passWrap" style="margin-top:10px"><input id="uPass" class="ic" type="password" placeholder="Password" autocomplete="current-password"><button type="button" id="showBtn" onclick="togglePass()">Show</button></div>
 <div class="bar" id="strengthWrap"><i id="strengthBar"></i></div>
-
-<label class="lbl">Sign-in method</label>
-<select id="loginMethod" onchange="switchLoginMethod()">
-<option value="password">Password</option>
-<option value="face-webauthn">Face ID / Fingerprint</option>
-<option value="face-camera">Face Scan (Camera)</option>
-</select>
-
-<div id="faceBox" class="box hidden">
-<video id="faceVideo" width="100%" style="border-radius:10px;display:none" autoplay playsinline muted></video>
-<canvas id="faceCanvas" width="320" height="240" style="display:none"></canvas>
-<img id="facePreview" style="width:100%;border-radius:10px;display:none">
-<div class="row"><button type="button" class="green" onclick="startFaceLogin()">Scan my face</button>
-<button type="button" class="ghost" onclick="stopFaceCamera()">Stop camera</button></div>
-<p class="small" id="faceMsg"></p>
-</div>
-
-<button class="blue" style="width:100%" id="mainBtn" onclick="doAuth()">Sign In →</button>
-<p class="small"><span class="link" onclick="forgotPassword()">Forgot password?</span> • <span class="link" onclick="resendVerify()">Resend verification email</span></p>
-<p class="small" id="lockInfo"></p>
-<p id="msg" class="msg"></p>
-<p class="small" style="margin-top:14px"><span class="link" onclick="createTicket()">Need help?</span> • <span class="link" onclick="installPWA()">Install app</span> • <span class="link" onclick="location.href='../index.html'">Back</span></p>
-<p class="small" style="opacity:.6">Protected by Cyber Shield</p>
-</div></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.min.js"></script>
-<script src="mode2-config.js"></script>
-<script src="mode2-location.js"></script>
-<script src="mode2-mail.js"></script>
+<label>Sign-in method</label><select id="loginMethod" class="ic" onchange="switchLoginMethod()"><option value="password">Password</option><option value="face-webauthn">Face ID / Fingerprint</option><option value="face-camera">Face Scan (Camera)</option></select>
+<div id="faceBox" class="box hidden"><div class="camBox"><div class="ph" id="facePh" style="display:grid">Camera preview appears here</div><video id="faceVideo" autoplay playsinline muted style="display:none"></video><canvas id="faceCanvas" style="display:none"></canvas></div><img id="facePreview" alt="" style="display:none;width:100%;border-radius:12px;margin-top:8px"><div class="row"><button type="button" class="ghost green" onclick="startFaceLogin()">Scan my face</button><button type="button" class="ghost" onclick="stopFaceCamera()">Stop camera</button></div><p class="small" id="faceMsg"></p></div>
+<button class="primary" id="mainBtn" onclick="doAuth()">Sign In →</button>
+<p class="small"><button class="link" onclick="forgotPassword()">Forgot password?</button> • <button class="link" onclick="resendVerify()">Resend verification email</button></p>
+<p class="small" id="lockInfo"></p><p id="msg" class="msg"></p>
+<p class="small"><button class="link" onclick="createTicket()">Need help?</button> • <button class="link" onclick="installPWA()">Install app</button> • <a class="link" href="index.html" style="text-decoration:none">Back</a></p>
+<div class="secure"><i></i>Protected by Cyber Shield • Location-verified sign-in</div></section></main>
+<footer class="foot"><span>© 2026 Cyber Shield. All rights reserved.</span><span>Version 3.0 • Mode 2 Prototype (simulated backend)</span></footer><div class="overlay" id="ov"><div class="modal"><div class="ck">✓</div><h3>Authentication successful</h3><p>Prototype mode — no real dashboard redirect.</p><div class="sess" id="sessRows"></div><button class="primary" onclick="closeOv()">Close prototype preview</button></div></div>
 <script>
-let mode='login';
-let deferredPrompt=null; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-function installPWA(){ if(deferredPrompt){deferredPrompt.prompt();} else alert('On mobile: Share → Add to Home Screen to install.'); }
-function trustedKey(email){ return 'cyber_trusted_'+email.toLowerCase()+'_'+(navigator.userAgent||'').slice(0,40); }
-function checkTrusted(email){ if(!localStorage.getItem(trustedKey(email))){ if(confirm('New device detected. Trust this device?')) localStorage.setItem(trustedKey(email),'1'); } }
-async function createAdminRequest(uid,u){ try{ const q=await window.CyberDB.collection('admin_requests').where('uid','==',uid).where('status','==','pending').get(); if(!q.empty) return; await window.CyberDB.collection('admin_requests').add({uid,email:u.email||'',name:u.name||'',phone:u.phone||'',city:u.city||'',state:u.state||'',status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()}); }catch(e){} }
-async function forgotPassword(){ const email=document.getElementById('uEmail').value.trim(); if(!email) return setMsg('Enter your email first, then click Forgot Password.'); try{ await window.CyberAuth.sendPasswordResetEmail(email); setMsg('Password reset link sent. Check inbox + spam.',true); }catch(e){ setMsg(e.message.replace('Firebase: ','')); } }
-async function resendVerify(){ const email=document.getElementById('uEmail').value.trim(),pass=document.getElementById('uPass').value.trim(); if(!email||!pass) return setMsg('Enter email + password to resend verification.'); try{ const c=await window.CyberAuth.signInWithEmailAndPassword(email,pass); await c.user.sendEmailVerification(); await window.CyberAuth.signOut(); setMsg('Verification email sent.',true); }catch(e){ setMsg(e.message.replace('Firebase: ','')); } }
-function createTicket(){ const txt=prompt('Describe your issue:'); if(!txt) return; const email=document.getElementById('uEmail').value.trim()||'guest'; try{ window.CyberDB.collection('support_tickets').add({email,text:txt,status:'Open',createdAt:firebase.firestore.FieldValue.serverTimestamp()}); }catch(e){} setMsg('Thanks. Your request has been received.',true); }
-function setMsg(m,ok){ const el=document.getElementById('msg'); el.innerText=m; el.className='msg'+(ok?' ok':''); }
-function togglePass(){ const p=document.getElementById('uPass'); p.type=p.type==='password'?'text':'password'; }
-function showTab(m){ mode=m; document.getElementById('tabLogin').className=m==='login'?'active':''; document.getElementById('tabReg').className=m==='register'?'active':''; document.getElementById('mainBtn').innerHTML=m==='login'?'Sign In →':'Create Account →'; document.getElementById('welcomeText').innerText=m==='login'?'Welcome back. Sign in to your account.':'Create your account to get started.'; ['uName','uPhone','uCity','uState','roleSel'].forEach(id=>document.getElementById(id).style.display=m==='register'?'block':'none'); document.getElementById('strengthWrap').style.display=m==='register'?'block':'none'; }
-showTab('login');
-document.getElementById('uPass').addEventListener('input',e=>{ const v=e.target.value; let s=0; if(v.length>=8)s++; if(/[A-Z]/.test(v))s++; if(/[0-9]/.test(v))s++; if(/[^A-Za-z0-9]/.test(v))s++; const pct=[0,25,50,75,100][s]; const col=['#555','#ff4444','#ff8800','#00d4ff','#00ff88'][s]; const b=document.getElementById('strengthBar'); b.style.width=pct+'%'; b.style.background=col; });
-async function getLocation(){ try{ if(window.getCurrentLocation) return await window.getCurrentLocation(); }catch(e){} return await new Promise(res=>{ if(!navigator.geolocation) return res(null); navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy}),()=>res(null),{timeout:8000}); }); }
-async function getGlobalSettings(){ try{ const d=await window.CyberDB.collection('settings').doc('global').get(); if(d.exists) return d.data(); }catch(e){} return {lockdown:false,broadcast:''}; }
-function lockKey(email){ return 'cyber_lock_'+email.toLowerCase(); }
-function isLocked(email){ const d=JSON.parse(localStorage.getItem(lockKey(email))||'null'); if(d && Date.now()<d.until){ document.getElementById('lockInfo').innerText='Account temporarily locked. Try again in '+Math.ceil((d.until-Date.now())/60000)+' minute(s).'; return true; } return false; }
-function recordFail(email){ const k=lockKey(email); const d=JSON.parse(localStorage.getItem(k)||'{"count":0}'); d.count++; if(d.count>=5){ d.until=Date.now()+15*60000; d.count=0; setMsg('Too many failed attempts. Locked for 15 minutes.'); } localStorage.setItem(k,JSON.stringify(d)); }
-function clearFail(email){ localStorage.removeItem(lockKey(email)); }
+var R=document.documentElement,NAMES={dark:'Dark',light:'Light',fire:'Fire',cyber:'Cyber',blue:'Blue',auto:'Auto'};
+function $(i){return document.getElementById(i)}
+function resolve(t){return t==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t}
+function applyAccent(c){R.style.setProperty('--p1',c);R.style.setProperty('--p2','color-mix(in srgb,'+c+' 70%,white)');document.querySelectorAll('.sw2 button').forEach(function(b){b.classList.toggle('on',b.dataset.c===c)})}
+function reAccent(){var c=localStorage.getItem('cyber_accent');if(c)applyAccent(c);else{R.style.removeProperty('--p1');R.style.removeProperty('--p2');document.querySelectorAll('.sw2 button').forEach(function(b){b.classList.remove('on')})}}
+function paint(t){R.setAttribute('data-theme',resolve(t));document.querySelectorAll('.themeRow button').forEach(function(b){b.className=b.dataset.t===t?'on':''});$('themeName').textContent=NAMES[t];reAccent()}
+function setTheme(t){if(!NAMES[t])t='fire';localStorage.setItem('cyber_theme',t);var e=window.event;if(e&&e.clientX!==undefined){R.style.setProperty('--rx',e.clientX+'px');R.style.setProperty('--ry',e.clientY+'px')}
+ if(document.startViewTransition&&!R.classList.contains('no-motion')&&e&&e.clientX!==undefined)document.startViewTransition(function(){paint(t)});else paint(t)}
+function setAccent(c){localStorage.setItem('cyber_accent',c);applyAccent(c)}
+function toggleMotion(){var off=!R.classList.contains('no-motion');R.classList.toggle('no-motion',off);$('tgM').classList.toggle('on',!off);localStorage.setItem('cyber_motion',off?'off':'on')}
+function resetTheme(){localStorage.removeItem('cyber_accent');localStorage.setItem('cyber_motion','on');R.classList.remove('no-motion');$('tgM').classList.add('on');localStorage.setItem('cyber_theme','fire');paint('fire')}
+function toggleStudio(){$('studio').classList.toggle('open')}
+document.addEventListener('click',function(e){if(!e.target.closest('#studio,#themeBtn'))$('studio').classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('studio').classList.remove('open')});
+if(localStorage.getItem('cyber_motion')==='off')R.classList.add('no-motion');
+$('tgM').classList.toggle('on',!R.classList.contains('no-motion'));
+paint(localStorage.getItem('cyber_theme')||'fire');
 
-// ---- 🌍 + IP : jo user Location Allow karke login karega, uska City/State/Country/IP save hoga ----
-// IP se approx city/state/country, GPS se exact lat/lng. Dono milake Firestore users/<uid> me save hota hai.
-async function getIPGeo(lat,lng){
-  let ip='', city='', state='', country='';
-  try{ const r=await fetch('https://ipapi.co/json/'); const j=await r.json();
-    ip=j.ip||''; city=j.city||''; state=j.region||''; country=j.country_name||'';
-  }catch(e){}
-  // GPS hai to usse zyada exact City/State nikalo (free OpenStreetMap reverse-geocode)
-  if(lat && lng){
-    try{ const r2=await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng+'&zoom=10&addressdetails=1',{headers:{'Accept':'application/json'}});
-      const j2=await r2.json(); const a=j2.address||{};
-      city = a.city||a.town||a.village||a.suburb||city; state = a.state||state; country = a.country||country;
-    }catch(e){}
-  }
-  return {ip, city, state, country};
-}
-async function saveUserLocation(uid, loc){
-  if(!uid || !loc) return loc;
-  try{
-    const geo = await getIPGeo(loc.lat, loc.lng);
-    const full = { lat:loc.lat||'', lng:loc.lng||'', accuracy:loc.accuracy||'', ip:geo.ip||'', city:geo.city||'', state:geo.state||'', country:geo.country||'', updatedAt:new Date().toISOString() };
-    await window.CyberDB.collection('users').doc(uid).set({ lastLocation: full, lastLoginAt: firebase.firestore.FieldValue.serverTimestamp() }, {merge:true});
-    return full;
-  }catch(e){ return loc; }
-}
+function showSuccess(user,role,method,dest){var d=new Date();$('sessRows').innerHTML=[['User',user],['Role',role],['Method',method],['Time',d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})],['Device',(navigator.userAgent.match(/\(([^)]+)\)/)||[0,'Browser'])[1].slice(0,40)],['Next',dest]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');$('ov').classList.add('show')}
+function closeOv(){$('ov').classList.remove('show')}
 
-async function saveHistory(email,ok,loc,uid,method){ const rec={email,time:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),ok:!!ok,device:navigator.userAgent.slice(0,60),lat:loc?loc.lat:'',lng:loc?loc.lng:'',ip:loc?loc.ip||'':'',city:loc?loc.city||'':'',state:loc?loc.state||'':'',country:loc?loc.country||'':'',method:method||'password',uid:uid||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()}; const h=JSON.parse(localStorage.getItem('cyber_history')||'[]'); h.unshift(rec); localStorage.setItem('cyber_history',JSON.stringify(h.slice(0,20))); try{ await window.CyberDB.collection('login_history').add(rec); }catch(e){} }
-function goDashboard(role){ location.href='mode2-dashboard-v4.html'; }
-async function finishLogin(cred,u,loc){
-  clearFail(u.email||cred.user.email);
-  const enrichedLoc = await saveUserLocation(cred.user.uid, loc);
-  const locForLog = enrichedLoc || loc;
-  saveHistory(u.email||cred.user.email,true,locForLog,cred.user.uid);
-  checkTrusted(u.email||cred.user.email);
-  if(window.logSIEMCloud) await window.logSIEMCloud('login_success',{email:u.email,role:u.role,location:loc});
-  if(window.sendAuthMail) await window.sendAuthMail('login',{email:u.email,name:u.name||'',location:loc,time:new Date().toISOString()});
-  localStorage.setItem('cyber_current_user',u.email); localStorage.setItem('cyber_role',u.role);
-  setMsg('Welcome back. Redirecting…',true); goDashboard(u.role);
-}
+var mode='login',faceStream=null,deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
+function db(){return JSON.parse(localStorage.getItem('proto_users')||'[]')}
+function save(u){localStorage.setItem('proto_users',JSON.stringify(u))}
+(function(){var u=db();if(!u.some(function(x){return x.email==='demo@cybershield.com'}))u.unshift({name:'Demo User',email:'demo@cybershield.com',pass:'Demo@1234',role:'user',verified:true,blocked:false});save(u)})();
+function setMsg(m,ok){var el=$('msg');el.textContent=m;el.className='msg'+(ok?' ok':'')}
+function installPWA(){if(deferredPrompt)deferredPrompt.prompt();else alert('On mobile: Share → Add to Home Screen to install.')}
+function createTicket(){var t=prompt('Describe your issue:');if(!t)return;var a=JSON.parse(localStorage.getItem('proto_tickets')||'[]');a.push({email:$('uEmail').value.trim()||'guest',text:t,status:'Open'});localStorage.setItem('proto_tickets',JSON.stringify(a));setMsg('Thanks. Your request has been received.',true)}
+function togglePass(){var p=$('uPass');p.type=p.type==='password'?'text':'password';$('showBtn').textContent=p.type==='password'?'Show':'Hide'}
+function showTab(m){mode=m;$('tabLogin').className=m==='login'?'on':'';$('tabReg').className=m==='register'?'on':'';$('mainBtn').innerHTML=m==='login'?'Sign In →':'Create Account →';$('welcomeText').textContent=m==='login'?'Welcome back. Sign in to your account.':'Create your account to get started.';
+ ['uName','uPhone','uCity','uState','roleSel'].forEach(function(id){$(id).style.display=m==='register'?'block':'none'});$('strengthWrap').style.display=m==='register'?'block':'none';$('uPass').autocomplete=m==='register'?'new-password':'current-password'}
+$('uPass').addEventListener('input',function(e){var v=e.target.value,s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;var b=$('strengthBar');b.style.width=[0,25,50,75,100][s]+'%';b.style.background=['#555','#ff4444','#ff8800','#00d4ff','#00ff88'][s]});
+function lockKey(e){return 'cyber_lock_'+e.toLowerCase()}
+function isLocked(e){var d=JSON.parse(localStorage.getItem(lockKey(e))||'null');if(d&&Date.now()<d.until){$('lockInfo').textContent='Account temporarily locked. Try again in '+Math.ceil((d.until-Date.now())/60000)+' minute(s).';return true}$('lockInfo').textContent='';return false}
+function recordFail(e){var k=lockKey(e),d=JSON.parse(localStorage.getItem(k)||'{"count":0}');d.count++;if(d.count>=5){d.until=Date.now()+15*60000;d.count=0;setMsg('Too many failed attempts. Locked for 15 minutes.')}localStorage.setItem(k,JSON.stringify(d))}
+function getLocation(){return new Promise(function(res){if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(function(p){res({lat:p.coords.latitude.toFixed(4),lng:p.coords.longitude.toFixed(4)})},function(){res(null)},{timeout:8000})})}
+function forgotPassword(){var e=$('uEmail').value.trim();if(!e)return setMsg('Enter your email first, then click Forgot Password.');setMsg('Password reset link sent. Check inbox + spam.',true)}
+function resendVerify(){var e=$('uEmail').value.trim(),p=$('uPass').value.trim();if(!e||!p)return setMsg('Enter email + password to resend verification.');var u=db(),x=u.find(function(a){return a.email===e.toLowerCase()&&a.pass===p});if(!x)return setMsg('Invalid email or password.');x.verified=true;save(u);setMsg('Verification email sent. (Prototype: account marked verified)',true)}
+function switchLoginMethod(){var m=$('loginMethod').value;$('faceBox').classList.toggle('hidden',m!=='face-camera');if(m!=='face-camera')stopFaceCamera();$('uPass').closest('.passWrap').style.opacity=m==='password'?'1':'.5';if(m==='face-webauthn')setMsg('Device biometric prompt will open on sign-in (simulated).',true);else setMsg('')}
+async function startFaceLogin(){try{stopFaceCamera();faceStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});var v=$('faceVideo');v.srcObject=faceStream;v.style.display='block';$('facePh').style.display='none';$('faceMsg').textContent='Camera active — look at the camera';setTimeout(function(){var c=$('faceCanvas');c.width=v.videoWidth||320;c.height=v.videoHeight||240;c.getContext('2d').drawImage(v,0,0);$('facePreview').src=c.toDataURL('image/jpeg');$('facePreview').style.display='block';$('faceMsg').textContent='Face captured'},1200)}catch(e){$('faceMsg').textContent='Camera blocked or unavailable'}}
+function stopFaceCamera(){if(faceStream){faceStream.getTracks().forEach(function(t){t.stop()});faceStream=null}var v=$('faceVideo');v.srcObject=null;v.style.display='none';$('facePreview').style.display='none';$('facePh').style.display='grid';$('faceMsg').textContent=''}
 async function doAuth(){
-  const email=document.getElementById('uEmail').value.trim(), pass=document.getElementById('uPass').value.trim();
-  if(!email||pass.length<8){ setMsg('Enter email + password (min 8 characters).'); return; }
-  if(isLocked(email)) return;
-  setMsg('Verifying…');
-  const loc=await getLocation();
-  if(!loc){ setMsg('Location verification is required. Allow location and try again.'); return; }
-  try{
-    if(mode==='login'){
-      const cred=await window.CyberAuth.signInWithEmailAndPassword(email,pass);
-      await cred.user.reload();
-      if(!cred.user.emailVerified){ setMsg('Email not verified. Check inbox + spam.'); await window.CyberAuth.signOut(); return; }
-      const doc=await window.CyberDB.collection('users').doc(cred.user.uid).get();
-      if(!doc.exists){ setMsg('Account not found.'); return; }
-      const u=doc.data(); if(u.blocked){ setMsg('This account is restricted.'); await window.CyberAuth.signOut(); return; }
-      const gs=await getGlobalSettings(); if(gs.lockdown && u.role!=='super_admin'){ setMsg('Platform is in lockdown.'); await window.CyberAuth.signOut(); return; }
-      const pickedRole=document.getElementById('roleSel').value;
-      if(pickedRole==='admin' && u.role!=='admin' && u.role!=='super_admin'){ await createAdminRequest(cred.user.uid,u); setMsg('Admin request sent.'); }
-      await finishLogin(cred,u,loc);
-    } else {
-      const name=document.getElementById('uName').value.trim()||email.split('@')[0];
-      const phone=document.getElementById('uPhone').value.trim(), city=document.getElementById('uCity').value.trim(), state=document.getElementById('uState').value.trim();
-      const rolePicked=document.getElementById('roleSel').value;
-      let role=rolePicked, wantsAdmin=(rolePicked==='admin');
-      if(email.toLowerCase()===String(window.SUPER_ADMIN_EMAIL||'').toLowerCase()){ role='super_admin'; wantsAdmin=false; }
-      else if(wantsAdmin){ role='user'; }
-      const cred2=await window.CyberAuth.createUserWithEmailAndPassword(email,pass);
-      try{ await cred2.user.sendEmailVerification(); }catch(e){}
-      const enrichedSignupLoc = await saveUserLocation(cred2.user.uid, loc); await window.CyberDB.collection('users').doc(cred2.user.uid).set({email:email,name:name,phone:phone,city:city,state:state,role:role,blocked:false,emailVerified:false,location:(enrichedSignupLoc||loc),lastLocation:(enrichedSignupLoc||null),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-      if(wantsAdmin){ await createAdminRequest(cred2.user.uid,{email:email,name:name,phone:phone,city:city,state:state}); }
-      if(window.logSIEMCloud) await window.logSIEMCloud('signup',{email:email,role:role,location:loc});
-      if(window.sendAuthMail) await window.sendAuthMail('register',{email:email,name:name,phone:phone,city:city,state:state,location:loc,time:new Date().toISOString()});
-      setMsg(wantsAdmin?'Account created. Admin request sent. Verify email before sign-in.':'Account created. Verify email, then sign in.',true);
-      await window.CyberAuth.signOut(); showTab('login');
-    }
-  }catch(e){ recordFail(email); saveHistory(email,false,loc); setMsg(e.message.replace('Firebase: ','').replace('auth/','')); if(window.logSIEMCloud) await window.logSIEMCloud('login_failed',{email:email,error:e.message,location:loc}); }
+ var email=$('uEmail').value.trim().toLowerCase(),pass=$('uPass').value.trim(),method=$('loginMethod').value;
+ var needPass=method==='password';
+ if(!email||(needPass&&pass.length<8)){setMsg('Enter email + password (min 8 characters).');return}
+ if(isLocked(email))return;
+ if(method==='face-camera'&&!faceStream){setMsg('Start the camera and scan your face first.');return}
+ $('mainBtn').disabled=true;setMsg('Verifying…');
+ var loc=await getLocation();
+ if(!loc){$('mainBtn').disabled=false;setMsg('Location verification is required. Allow location and try again.');return}
+ var set=JSON.parse(localStorage.getItem('proto_settings')||'{}');
+ var users=db(),u=users.find(function(x){return x.email===email});
+ await new Promise(function(r){setTimeout(r,600)});
+ $('mainBtn').disabled=false;
+ if(mode==='login'){
+  if(!u||(needPass&&u.pass!==pass)){recordFail(email);setMsg('Invalid email or password.');return}
+  if(!u.verified){setMsg('Email not verified. Check inbox + spam.');return}
+  if(u.blocked){setMsg('This account is blocked.');return}
+  if(set.lockdown&&u.role!=='super_admin'){setMsg('Platform is in lockdown. Only Super Admin can sign in.');return}
+  localStorage.removeItem(lockKey(email));
+  showSuccess(u.name+' ('+u.email+')',u.role,({'password':'Password','face-webauthn':'Face ID / Fingerprint','face-camera':'Face Scan (Camera)'})[method],'mode2-dashboard-v4.html')
+ }else{
+  var name=$('uName').value.trim();if(!name){setMsg('Enter your full name.');return}
+  if(users.some(function(x){return x.email===email})){setMsg('This email is already registered.');return}
+  var role=$('roleSel').value;users.push({name:name,email:email,pass:pass,role:role==='admin'?'user':role,verified:false,blocked:false,phone:$('uPhone').value,city:$('uCity').value,state:$('uState').value,adminRequest:role==='admin'});save(users);
+  setMsg('Account created. Verification email sent — verify, then sign in.',true);showTab('login')}
 }
-// Model: TinyFaceDetector + FaceLandmark68 + FaceRecognitionNet (128-D descriptor)
-// Enroll: 3 captures -> average descriptor -> stored in Firestore users/<uid>.faceDescriptor + local backup
-// Verify: 1 capture -> descriptor -> Euclidean distance to enrolled. Match if distance < 0.60
-let faceModelsLoaded=false;
-async function loadFaceModels(){
-  if(faceModelsLoaded) return true;
-  try{
-    const CDN='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
-    await Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(CDN), faceapi.nets.faceLandmark68Net.loadFromUri(CDN), faceapi.nets.faceRecognitionNet.loadFromUri(CDN)]);
-    faceModelsLoaded=true; return true;
-  }catch(e){ document.getElementById('faceMsg').innerText='Face models failed to load. Check internet or use Password.'; return false; }
+function setFlag(k,on){var s=JSON.parse(localStorage.getItem('proto_settings')||'{}');s[k]=on;localStorage.setItem('proto_settings',JSON.stringify(s));applyFlags()}
+function applyFlags(){var s=JSON.parse(localStorage.getItem('proto_settings')||'{}');$('broadcastBar').classList.toggle('hidden',!s.broadcast);$('broadcastBar').textContent='📢 Scheduled maintenance tonight 11:00 PM IST. Sign-in stays available.';$('lockdownBar').classList.toggle('hidden',!s.lockdown);$('lockdownBar').textContent='🔒 Platform Lockdown is active. Only Super Admin can sign in.';$('tgB').classList.toggle('on',!!s.broadcast);$('tgL').classList.toggle('on',!!s.lockdown)}
+showTab('login');applyFlags();
+</script>
+<script>
+/* FINAL: Language - works without any external file, same key in Mode1+Mode2+index */
+var LANG_MAP={'Welcome back':{'hi':'Wapas swagat hai'},'Sign in':{'hi':'Sign In'},'Sign In':{'hi':'Sign In'},'Create account':{'hi':'Account banayein'},'Create Account':{'hi':'Account banayein'},'Continue':{'hi':'Aage badhein'},'Security,':{'hi':'Suraksha,'},'CYBER SHIELD':{'hi':'CYBER SHIELD'}};
+function setLang(l){try{localStorage.setItem('cyber_lang',l)}catch(e){} var s=document.getElementById('langSel'); if(s) s.value=l; document.documentElement.lang=l;
+ document.querySelectorAll('h1,h2,h3,button,a,span,label').forEach(function(el){ if(el.children.length) return; var t=(el.textContent||'').trim(); if(!t) return;
+  if(l==='hi' && LANG_MAP[t] && LANG_MAP[t].hi){ if(!el.dataset.en) el.dataset.en=t; el.textContent=LANG_MAP[t].hi; }
+  else if(l==='en' && el.dataset.en){ el.textContent=el.dataset.en; } });
 }
-async function descriptorFromVideo(videoEl){
-  const det=await faceapi.detectSingleFace(videoEl, new faceapi.TinyFaceDetectorOptions({inputSize:320, scoreThreshold:0.5})).withFaceLandmarks().withFaceDescriptor();
-  if(!det) return null; return Array.from(det.descriptor);
-}
-function faceDistance(a,b){ let s=0; for(let i=0;i<a.length;i++){ const d=a[i]-b[i]; s+=d*d; } return Math.sqrt(s); }
-async function getEnrolledDescriptor(email){
-  // 1) Firestore by email (needs signed-in? login page is logged-out, so use local backup + Firestore via users query if rules allow)
-  try{ const q=await window.CyberDB.collection('users').where('email','==',email).limit(1).get(); if(!q.empty && q.docs[0].data().faceDescriptor) return q.docs[0].data().faceDescriptor; }catch(e){}
-  try{ const local=JSON.parse(localStorage.getItem('cyber_face_desc_'+email.toLowerCase())||'null'); if(local) return local; }catch(e){}
-  return null;
-}
-async function saveEnrolledDescriptor(uid,email,desc){
-  try{ await window.CyberDB.collection('users').doc(uid).set({faceDescriptor:desc, faceEnrolledAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}); }catch(e){}
-  try{ localStorage.setItem('cyber_face_desc_'+email.toLowerCase(), JSON.stringify(desc)); }catch(e){}
-}
-// Choice is stored per-device. Default is always Password, never forced.
-let faceStream=null;
-function faceKey(email){ return 'cyber_face_'+(email||'').toLowerCase(); }
-function webauthnKey(email){ return 'cyber_webauthn_'+(email||'').toLowerCase(); }
-function switchLoginMethod(){
-  const m=document.getElementById('loginMethod').value;
-  const passBox=document.getElementById('uPass');
-  const mainBtn=document.getElementById('mainBtn');
-  const faceBox=document.getElementById('faceBox');
-  localStorage.setItem('cyber_login_method',m);
-  const isFace = m!=='password';
-  passBox.style.display=isFace?'none':'block'; mainBtn.style.display=isFace?'none':'block';
-  faceBox.classList.toggle('hidden', !isFace);
-}
-document.getElementById('loginMethod').value = localStorage.getItem('cyber_login_method')||'password';
-switchLoginMethod();
-function stopFaceCamera(){ if(faceStream){ faceStream.getTracks().forEach(t=>t.stop()); faceStream=null; } const v=document.getElementById('faceVideo'); v.style.display='none'; v.srcObject=null; }
-async function startCamera(){
-  try{ faceStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}}); const v=document.getElementById('faceVideo'); v.srcObject=faceStream; v.style.display='block'; return true; }
-  catch(e){ document.getElementById('faceMsg').innerText='Camera blocked. Allow camera permission, or use Password / Device Face ID instead.'; return false; }
-}
-// WebAuthn helpers
-function bufToB64(buf){ let s=''; new Uint8Array(buf).forEach(b=>s+=String.fromCharCode(b)); return btoa(s); }
-function b64ToBuf(b64){ const s=atob(b64); const a=new Uint8Array(s.length); for(let i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a.buffer; }
-async function enrollWebAuthn(email){
-  if(!window.PublicKeyCredential) throw new Error('WebAuthn not supported on this browser/device.');
-  const challenge=crypto.getRandomValues(new Uint8Array(32));
-  const cred=await navigator.credentials.create({publicKey:{challenge, rp:{name:'Cyber Shield', id:location.hostname}, user:{id:new TextEncoder().encode(email), name:email, displayName:email}, pubKeyCredParams:[{alg:-7,type:'public-key'},{alg:-257,type:'public-key'}], authenticatorSelection:{authenticatorAttachment:'platform', userVerification:'required'}, timeout:60000, attestation:'none'}});
-  localStorage.setItem(webauthnKey(email), JSON.stringify({id:bufToB64(cred.rawId), type:cred.type}));
-  return cred;
-}
-async function verifyWebAuthn(email){
-  const saved=JSON.parse(localStorage.getItem(webauthnKey(email))||'null');
-  if(!saved) throw new Error('No Face ID enrolled for this email on this device.');
-  const challenge=crypto.getRandomValues(new Uint8Array(32));
-  await navigator.credentials.get({publicKey:{challenge, allowCredentials:[{id:b64ToBuf(saved.id), type:'public-key'}], userVerification:'required', timeout:60000}});
-  return true;
-}
-// Main Face Scan entry - called from Scan button
-async function startFaceLogin(){
-  const email=document.getElementById('uEmail').value.trim();
-  if(!email){ setMsg('Enter your email first, then Scan Face.'); return; }
-  if(isLocked(email)) return;
-  const method=document.getElementById('loginMethod').value;
-  const loc=await getLocation(); if(!loc){ setMsg('Location verification is required. Allow location and try again.'); return; }
-  try{
-    if(method==='face-webauthn'){
-      document.getElementById('faceMsg').innerText='Waiting for Face ID / fingerprint… Look at your device / touch sensor.';
-      await verifyWebAuthn(email);
-      document.getElementById('faceMsg').innerText='Face verified on device. Signing you in…';
-    } else {
-      // Camera Real: must have enrolled photo for this email on this device
-      const enrolled=localStorage.getItem(faceKey(email));
-      if(!enrolled){ document.getElementById('faceMsg').innerText='No face enrolled for this email.'; return; }
-      if(!await startCamera()) return;
-      document.getElementById('faceMsg').innerText='Camera on — position your face, then tap Capture & Verify below.';
-      // Add capture button dynamically once
-      if(!document.getElementById('faceCaptureBtn')){
-        const b=document.createElement('button'); b.id='faceCaptureBtn'; b.type='button'; b.className='blue'; b.style.width='100%'; b.style.marginTop='8px'; b.innerText='📸 Capture & Verify Face (Real)'; b.onclick=()=>captureAndVerifyFace(email,loc); document.getElementById('faceBox').appendChild(b);
-      }
-      return; // wait for capture click
-    }
-    // WebAuthn success -> do normal Firebase sign-in WITHOUT asking password again?
-    // Security: WebAuthn alone must NOT bypass password in production unless you wire it to a server.
-    // So here we do: WebAuthn proves device biometrics, then we still need the Firebase session.
-    // For real usability, we ask for password ONLY if no Firebase session exists — see note below.
-    await faceFinishLogin(email,loc);
-  }catch(e){ setMsg('Face Scan failed / cancelled.'); document.getElementById('faceMsg').innerText=e.message||'Face Scan cancelled.'; }
-}
-async function captureAndVerifyFace(email,loc){
-  document.getElementById('faceMsg').innerText='Loading face models…';
-  if(!await loadFaceModels()) return;
-  const enrolled=await getEnrolledDescriptor(email);
-  if(!enrolled){ document.getElementById('faceMsg').innerText='No enrolled face found for this email.'; stopFaceCamera(); return; }
-  const v=document.getElementById('faceVideo');
-  document.getElementById('faceMsg').innerText='Look at camera — capturing and matching your face…';
-  await new Promise(r=>setTimeout(r,800));
-  const desc=await descriptorFromVideo(v);
-  if(!desc){ document.getElementById('faceMsg').innerText='No face detected. Move closer, good light, look straight. Try again.'; return; }
-  const dist=faceDistance(desc,enrolled);
-  document.getElementById('faceMsg').innerText='Face match distance: '+dist.toFixed(3)+' (match needs < 0.60)';
-  stopFaceCamera();
-  if(dist>=0.60){ recordFail(email); saveHistory(email,false,loc); setMsg('Face did not match. Try again or use Password.'); return; }
-  // Real match -> now complete Firebase sign-in. Firebase still needs a credential, so we use
-  // passwordless Email Link (Real, no password typed): send link, user clicks link in inbox to enter.
-  // This makes Face Scan truly passwordless and NOT a real bypass.
-  try{
-    const actionCodeSettings={url:location.href, handleCodeInApp:true};
-    await window.CyberAuth.sendSignInLinkToEmail(email, actionCodeSettings);
-    window.localStorage.setItem('emailForSignIn', email);
-    window.localStorage.setItem('cyber_face_verified_'+email.toLowerCase(), JSON.stringify({at:Date.now(), dist}));
-    setMsg('Face matched. Sign-in link sent to '+email+'.', true);
-    document.getElementById('faceMsg').innerText='Check your inbox for the sign-in link.';
-  }catch(e){ setMsg('Face matched, but email link failed: '+e.message); }
-}
-async function faceFinishLogin(email,loc){
-  // Real WebAuthn: device already verified biometrics in verifyWebAuthn().
-  // Now send Real Firebase Email Link (passwordless) - no password prompt, no real.
-  try{
-    const actionCodeSettings={url:location.href, handleCodeInApp:true};
-    await window.CyberAuth.sendSignInLinkToEmail(email, actionCodeSettings);
-    window.localStorage.setItem('emailForSignIn', email);
-    setMsg('Face verified. Sign-in link sent to '+email+'.', true);
-  }catch(e){ setMsg('Face verified, but email link failed: '+e.message); }
-}
-// Handle Email Link sign-in on page load (Real passwordless flow)
-(async()=>{ try{
-  if(window.CyberAuth.isSignInWithEmailLink(window.location.href)){
-    let email=window.localStorage.getItem('emailForSignIn')||'';
-    if(!email) email=prompt('Enter your email to complete sign-in:')||'';
-    const loc=await getLocation();
-    const cred=await window.CyberAuth.signInWithEmailLink(email, window.location.href);
-    window.localStorage.removeItem('emailForSignIn');
-    const doc=await window.CyberDB.collection('users').doc(cred.user.uid).get(); if(!doc.exists){ setMsg('Account not found.'); return; }
-    const u=doc.data(); if(u.blocked){ setMsg('This account is restricted.'); await window.CyberAuth.signOut(); return; }
-    const gs=await getGlobalSettings(); if(gs.lockdown && u.role!=='super_admin'){ setMsg('Platform is in lockdown.'); await window.CyberAuth.signOut(); return; }
-    await finishLogin(cred,u,loc);
-  }
-}catch(e){ setMsg('Email link sign-in failed: '+e.message); } })();
-
-(async()=>{ try{ const gs=await getGlobalSettings(); if(gs.broadcast){ const b=document.getElementById('broadcastBar'); b.classList.remove('hidden'); b.innerText='📣 '+gs.broadcast; } if(gs.lockdown){ const l=document.getElementById('lockdownBar'); l.classList.remove('hidden'); l.innerText='🔒 Platform is in lockdown.'; } }catch(e){} })();
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+document.addEventListener('DOMContentLoaded',function(){ var l='en'; try{l=localStorage.getItem('cyber_lang')||'en'}catch(e){} setLang(l); });
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
